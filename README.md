@@ -25,8 +25,8 @@ This repository contains a single script, `cross_study_sign_reversals.py`, that
 ## Quick start
 
 ```bash
-git clone https://github.com/asif1424/cross-study-sign-reversals.git
-cd cross-study-sign-reversals
+git clone https://github.com/asif1424/Cross-study-sign-.git
+cd Cross-study-sign-
 pip install -r requirements.txt
 python cross_study_sign_reversals.py
 ```
