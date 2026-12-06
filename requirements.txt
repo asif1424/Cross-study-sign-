@@ -1,0 +1,7 @@
+numpy
+scipy
+pandas
+scikit-learn>=1.6,<1.9
+matplotlib
+joblib
+rdata

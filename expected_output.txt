@@ -1,0 +1,2098 @@
+python 3.13.18 | numpy 2.5.5 | scikit-learn 1.8.0 | cores 2 | RUN_LEVEL = full
+MULTI-STUDY COLLECTIONS (known environments)
+          dataset   n    p  n_pos  studies                                                                                                               sizes                                                                           description
+    prostate-NvsP 256 1358    164        4                                           Lapointe: 103 (62+); Tomlins: 57 (30+); Varambally: 13 (7+); Yu: 83 (65+)                             normal vs primary prostate tumour; 4 studies, 3 platforms
+    prostate-PvsM 223 1358     59        4                                             Lapointe: 71 (9+); Tomlins: 49 (19+); Varambally: 13 (6+); Yu: 90 (25+)                                 primary vs metastatic prostate tumour; same 4 studies
+   glioma-AAvsGBM 560  249    447        6 Freije: 85 (59+); Gravendeel: 175 (159+); Paugh: 42 (33+); Petalidis: 58 (39+); Phillips: 100 (76+); Sun: 100 (81+)                   anaplastic astrocytoma vs glioblastoma; 6 studies, 249 common genes
+     autism-batch 250 1000    137        4                                               batch1: 101 (50+); batch2: 96 (45+); batch3: 45 (36+); batch4: 8 (6+)                       autism vs control, lymphoblast expression; 4 processing batches
+   t2d-metagenome 440  270    223        3                                                           China-I: 271 (135+); China-II: 73 (35+); Europe: 96 (53+)                         type-2 diabetes vs control, gut metagenome species; 3 cohorts
+cirrhosis-sex-age 232  288    118        4                      female-older: 38 (26+); female-younger: 42 (12+); male-older: 71 (45+); male-younger: 81 (35+) liver cirrhosis vs control, gut metagenome; 4 sex x age environments within one study
+
+SHA-256 of every downloaded file
+  abundance.txt.bz2            64b505c930c8801debef1e95202699c13acf8a44f99ebb0700a4622f60ddcc16
+  autism.rda                   b212a4d985b22d9ff14cbacf7818c71d05abc8b4832c68157963398f6a36d0ce
+  brain.rda                    486bd3dea95949d6766d025c405cbae62bf4d9cb88b511adb84b66791b95746c
+  prostate.rda                 0c3107671207db3105ebf4eb39d0a48959d67d4019f68d4d8c1f2ba3ec1b5370
+Solver unit checks
+            grad_rel_error max_abs_grad converged
+tilted t=0        1.34e-10     4.96e-07      True
+tilted t=10       2.83e-10     1.37e-07      True
+V-REx g=10        3.11e-10     2.57e-07      True
+Formal-property checks
+  P1 max |mean_draws tau - lambda(1+kappa pi)| / lambda (MC, 400 draws): 0.0764
+  EB EM log-likelihood monotone (max decrease): 0.0
+  EB toy: prior reversal mass (truth 1/3): 0.344
+  EB toy: mean pi on reversing / null rows: [0.92, 0.056]
+  P4 kappa=0, t=0 == sklearn class-balanced ridge (max |coef diff|): 2.1183757248355306e-08
+  P5 |beta_j| <= sqrt(2 log 2 / mu_j): True
+  P3 midpoint convexity violations / 500: 0
+168 outer splits (144 benchmark + 24 permuted-label controls), 11 methods
+  25/168 splits  (3.5 min)
+  50/168 splits  (6.1 min)
+  75/168 splits  (8.2 min)
+  100/168 splits  (11.6 min)
+  125/168 splits  (14.0 min)
+  150/168 splits  (15.5 min)
+  168/168 splits  (15.8 min)
+Leave-one-study-out runtime: 15.8 min
+
+======================================================================================================================
+LEAVE-ONE-STUDY-OUT AUC, preprocessing = 'study-std' (transductive: label-free standardisation of each test study; 24 held-out studies, 3 seeds)
+======================================================================================================================
+dataset           autism-batch  cirrhosis-sex-age  glioma-AAvsGBM  prostate-NvsP  prostate-PvsM  t2d-metagenome   MEAN  WORST-STUDY MEAN  AVG RANK
+method                                                                                                                                            
+EBRR                     0.392              0.933           0.832          0.945          0.934           0.671  0.785             0.695     5.438
+EBRR [kappa=30]          0.392              0.933           0.833          0.946          0.949           0.675  0.788             0.702     4.667
+IUT-Ridge                0.380              0.932           0.831          0.943          0.942           0.665  0.782             0.701     5.812
+Tilted-Ridge             0.392              0.934           0.832          0.945          0.935           0.667  0.784             0.696     6.000
+VREx-Ridge               0.392              0.936           0.831          0.947          0.939           0.667  0.785             0.699     5.396
+GroupDRO-Ridge           0.392              0.934           0.832          0.945          0.935           0.667  0.784             0.694     5.521
+Study-Ensemble           0.381              0.936           0.827          0.954          0.936           0.662  0.783             0.688     6.146
+MetaFilter-Ridge         0.438              0.918           0.827          0.927          0.877           0.639  0.771             0.675     8.542
+Ridge-LR                 0.386              0.930           0.827          0.941          0.927           0.672  0.780             0.683     6.188
+Lasso-LR                 0.541              0.918           0.824          0.898          0.833           0.652  0.778             0.687     7.417
+RF                       0.507              0.917           0.851          0.935          0.935           0.661  0.801             0.718     4.875
+
+AUC per held-out study
+                  autism-batch / batch1  autism-batch / batch2  autism-batch / batch3  cirrhosis-sex-age / female-older  cirrhosis-sex-age / female-younger  cirrhosis-sex-age / male-older  cirrhosis-sex-age / male-younger  glioma-AAvsGBM / Freije  glioma-AAvsGBM / Gravendeel  glioma-AAvsGBM / Paugh  glioma-AAvsGBM / Petalidis  glioma-AAvsGBM / Phillips  glioma-AAvsGBM / Sun  prostate-NvsP / Lapointe  prostate-NvsP / Tomlins  prostate-NvsP / Varambally  prostate-NvsP / Yu  prostate-PvsM / Lapointe  prostate-PvsM / Tomlins  prostate-PvsM / Varambally  prostate-PvsM / Yu  t2d-metagenome / China-I  t2d-metagenome / China-II  t2d-metagenome / Europe
+method                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+EBRR                              0.489                  0.440                  0.247                             0.904                               0.899                           0.949                             0.982                    0.855                        0.794                   0.719                       0.925                      0.861                 0.835                     0.969                    0.970                       1.000               0.841                     0.968                    0.825                         1.0               0.944                     0.638                      0.727                    0.649
+EBRR [kappa=30]                   0.489                  0.440                  0.247                             0.905                               0.897                           0.949                             0.982                    0.861                        0.786                   0.719                       0.927                      0.865                 0.843                     0.969                    0.976                       1.000               0.837                     0.976                    0.874                         1.0               0.948                     0.638                      0.732                    0.657
+IUT-Ridge                         0.459                  0.394                  0.287                             0.903                               0.901                           0.949                             0.977                    0.854                        0.795                   0.713                       0.925                      0.866                 0.835                     0.969                    0.965                       1.000               0.837                     0.979                    0.840                         1.0               0.949                     0.630                      0.719                    0.646
+Tilted-Ridge                      0.489                  0.440                  0.247                             0.903                               0.901                           0.949                             0.982                    0.852                        0.794                   0.719                       0.925                      0.865                 0.835                     0.969                    0.965                       1.000               0.844                     0.972                    0.825                         1.0               0.943                     0.637                      0.723                    0.642
+VREx-Ridge                        0.488                  0.440                  0.247                             0.902                               0.905                           0.955                             0.982                    0.853                        0.792                   0.721                       0.925                      0.865                 0.830                     0.971                    0.967                       1.000               0.849                     0.975                    0.840                         1.0               0.942                     0.641                      0.722                    0.637
+GroupDRO-Ridge                    0.489                  0.440                  0.247                             0.904                               0.894                           0.954                             0.983                    0.852                        0.792                   0.719                       0.927                      0.869                 0.834                     0.969                    0.965                       1.000               0.844                     0.972                    0.825                         1.0               0.943                     0.637                      0.723                    0.642
+Study-Ensemble                    0.483                  0.452                  0.210                             0.901                               0.917                           0.946                             0.981                    0.837                        0.784                   0.710                       0.928                      0.865                 0.836                     0.972                    0.988                       1.000               0.856                     0.986                    0.816                         1.0               0.944                     0.634                      0.713                    0.639
+MetaFilter-Ridge                  0.444                  0.402                  0.468                             0.849                               0.923                           0.944                             0.957                    0.824                        0.799                   0.737                       0.904                      0.865                 0.832                     0.967                    0.963                       0.976               0.802                     0.939                    0.647                         1.0               0.923                     0.614                      0.677                    0.625
+Ridge-LR                          0.490                  0.445                  0.222                             0.907                               0.883                           0.948                             0.983                    0.838                        0.803                   0.721                       0.907                      0.873                 0.824                     0.968                    0.954                       1.000               0.841                     0.959                    0.805                         1.0               0.943                     0.624                      0.746                    0.645
+Lasso-LR                          0.513                  0.500                  0.611                             0.888                               0.862                           0.950                             0.972                    0.838                        0.783                   0.697                       0.910                      0.876                 0.839                     0.916                    0.889                       1.000               0.787                     0.731                    0.687                         1.0               0.913                     0.588                      0.681                    0.686
+RF                                0.560                  0.502                  0.458                             0.882                               0.888                           0.937                             0.962                    0.873                        0.829                   0.792                       0.895                      0.872                 0.844                     0.974                    0.969                       1.000               0.796                     0.993                    0.800                         1.0               0.949                     0.678                      0.726                    0.579
+
+Friedman over held-out studies: chi2 = 30.11 (p = 0.000821); held-out studies of one task share training data, so p-values are descriptive.
+
+EBRR minus each method over 24 held-out studies (hier: two-stage bootstrap over tasks and studies, the primary interval; Bayesian signed-rank with ROPE = +-0.01)
+                    diff  median   ci_lo   ci_hi  hier_lo  hier_hi   p_raw  p_holm  wins  losses  P_better  P_equiv  P_worse
+EBRR [kappa=30]  -0.0035 -0.0001 -0.0081 -0.0004  -0.0102   0.0001  0.0416  0.3746   4.0    12.0    0.0000   0.9996   0.0004
+IUT-Ridge         0.0016  0.0000 -0.0042  0.0076  -0.0055   0.0126  0.4485  1.0000  11.0     8.0    0.0019   0.9976   0.0004
+Tilted-Ridge      0.0004  0.0000 -0.0005  0.0014  -0.0007   0.0023  0.4233  1.0000   7.0     4.0    0.0000   1.0000   0.0000
+VREx-Ridge       -0.0008  0.0000 -0.0029  0.0012  -0.0037   0.0025  0.5967  1.0000   9.0    10.0    0.0000   1.0000   0.0000
+GroupDRO-Ridge    0.0002  0.0000 -0.0010  0.0015  -0.0011   0.0023  0.5751  1.0000   9.0     6.0    0.0000   1.0000   0.0000
+Study-Ensemble    0.0014  0.0007 -0.0033  0.0065  -0.0051   0.0093  0.5580  1.0000  13.0     9.0    0.0006   0.9994   0.0000
+MetaFilter-Ridge  0.0145  0.0225 -0.0126  0.0371  -0.0298   0.0447  0.0069  0.0693  18.0     5.0    0.9896   0.0060   0.0043
+Ridge-LR          0.0043  0.0010  0.0001  0.0084  -0.0007   0.0090  0.1336  0.9352  13.0     9.0    0.0038   0.9962   0.0000
+Lasso-LR          0.0131  0.0159 -0.0308  0.0492  -0.0715   0.0666  0.0653  0.5227  15.0     7.0    0.9646   0.0080   0.0274
+RF               -0.0136 -0.0021 -0.0374  0.0051  -0.0619   0.0145  0.4489  1.0000  10.0    12.0    0.1338   0.1945   0.6718
+
+Balanced accuracy, class-balanced Brier and log-loss (mean over held-out studies)
+method     EBRR  EBRR [kappa=30]  IUT-Ridge  Tilted-Ridge  VREx-Ridge  GroupDRO-Ridge  Study-Ensemble  MetaFilter-Ridge  Ridge-LR  Lasso-LR      RF
+bacc     0.7498           0.7489     0.7480        0.7482      0.7500          0.7498          0.6981            0.7381    0.7424    0.7308  0.6738
+brier    0.1658           0.1645     0.1644        0.1680      0.1677          0.1683          0.1857            0.1772    0.1659    0.1779  0.1994
+logloss  0.5130           0.5065     0.5086        0.5186      0.5083          0.5194          0.5666            0.5638    0.5339    0.5807  0.5836
+
+======================================================================================================================
+LEAVE-ONE-STUDY-OUT AUC, preprocessing = 'raw' (inductive: no test-study information; 24 held-out studies, 3 seeds)
+======================================================================================================================
+dataset           autism-batch  cirrhosis-sex-age  glioma-AAvsGBM  prostate-NvsP  prostate-PvsM  t2d-metagenome   MEAN  WORST-STUDY MEAN  AVG RANK
+method                                                                                                                                            
+EBRR                     0.391              0.923           0.829          0.946          0.929           0.665  0.781             0.674     5.479
+EBRR [kappa=30]          0.391              0.924           0.830          0.941          0.949           0.668  0.784             0.687     5.354
+IUT-Ridge                0.384              0.917           0.826          0.946          0.929           0.664  0.778             0.676     6.833
+Tilted-Ridge             0.391              0.922           0.828          0.946          0.929           0.669  0.781             0.675     5.729
+VREx-Ridge               0.391              0.922           0.830          0.945          0.938           0.666  0.782             0.680     5.500
+GroupDRO-Ridge           0.390              0.923           0.829          0.946          0.929           0.670  0.781             0.675     5.479
+Study-Ensemble           0.399              0.928           0.829          0.938          0.946           0.657  0.783             0.676     5.854
+MetaFilter-Ridge         0.464              0.907           0.833          0.931          0.882           0.639  0.776             0.682     7.250
+Ridge-LR                 0.434              0.918           0.832          0.954          0.921           0.665  0.787             0.686     5.104
+Lasso-LR                 0.594              0.917           0.825          0.889          0.838           0.636  0.783             0.644     7.250
+RF                       0.536              0.924           0.798          0.829          0.907           0.679  0.779             0.697     6.167
+
+AUC per held-out study
+                  autism-batch / batch1  autism-batch / batch2  autism-batch / batch3  cirrhosis-sex-age / female-older  cirrhosis-sex-age / female-younger  cirrhosis-sex-age / male-older  cirrhosis-sex-age / male-younger  glioma-AAvsGBM / Freije  glioma-AAvsGBM / Gravendeel  glioma-AAvsGBM / Paugh  glioma-AAvsGBM / Petalidis  glioma-AAvsGBM / Phillips  glioma-AAvsGBM / Sun  prostate-NvsP / Lapointe  prostate-NvsP / Tomlins  prostate-NvsP / Varambally  prostate-NvsP / Yu  prostate-PvsM / Lapointe  prostate-PvsM / Tomlins  prostate-PvsM / Varambally  prostate-PvsM / Yu  t2d-metagenome / China-I  t2d-metagenome / China-II  t2d-metagenome / Europe
+method                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+EBRR                              0.515                  0.424                  0.233                             0.894                               0.888                           0.934                             0.976                    0.856                        0.801                   0.697                       0.919                      0.870                 0.832                     0.974                    0.986                       1.000               0.823                     0.987                    0.768                         1.0               0.962                     0.637                      0.708                    0.650
+EBRR [kappa=30]                   0.515                  0.424                  0.233                             0.894                               0.892                           0.934                             0.976                    0.860                        0.794                   0.691                       0.923                      0.871                 0.843                     0.971                    0.979                       1.000               0.813                     0.989                    0.858                         1.0               0.950                     0.637                      0.714                    0.654
+IUT-Ridge                         0.503                  0.391                  0.259                             0.882                               0.885                           0.932                             0.969                    0.856                        0.801                   0.685                       0.915                      0.869                 0.832                     0.974                    0.986                       1.000               0.823                     0.987                    0.768                         1.0               0.962                     0.643                      0.710                    0.639
+Tilted-Ridge                      0.515                  0.424                  0.233                             0.894                               0.885                           0.933                             0.976                    0.856                        0.801                   0.692                       0.915                      0.870                 0.832                     0.974                    0.986                       1.000               0.823                     0.987                    0.768                         1.0               0.962                     0.650                      0.710                    0.647
+VREx-Ridge                        0.515                  0.425                  0.233                             0.891                               0.886                           0.935                             0.975                    0.857                        0.802                   0.691                       0.924                      0.867                 0.836                     0.974                    0.975                       1.000               0.829                     0.987                    0.803                         1.0               0.962                     0.650                      0.708                    0.639
+GroupDRO-Ridge                    0.515                  0.424                  0.231                             0.894                               0.885                           0.936                             0.976                    0.856                        0.799                   0.697                       0.917                      0.870                 0.832                     0.974                    0.986                       1.000               0.823                     0.987                    0.767                         1.0               0.963                     0.650                      0.712                    0.647
+Study-Ensemble                    0.547                  0.453                  0.198                             0.894                               0.908                           0.932                             0.978                    0.834                        0.792                   0.704                       0.930                      0.880                 0.832                     0.972                    0.991                       1.000               0.786                     0.987                    0.844                         1.0               0.952                     0.633                      0.703                    0.637
+MetaFilter-Ridge                  0.485                  0.433                  0.472                             0.862                               0.919                           0.918                             0.931                    0.839                        0.833                   0.727                       0.901                      0.862                 0.836                     0.975                    0.969                       1.000               0.781                     0.955                    0.677                         1.0               0.895                     0.646                      0.659                    0.612
+Ridge-LR                          0.516                  0.458                  0.327                             0.894                               0.867                           0.943                             0.968                    0.847                        0.822                   0.714                       0.910                      0.876                 0.824                     0.974                    0.993                       1.000               0.849                     0.987                    0.735                         1.0               0.962                     0.628                      0.719                    0.649
+Lasso-LR                          0.651                  0.489                  0.642                             0.872                               0.899                           0.940                             0.955                    0.836                        0.840                   0.675                       0.934                      0.846                 0.817                     0.970                    0.986                       0.976               0.623                     0.938                    0.615                         1.0               0.797                     0.587                      0.643                    0.677
+RF                                0.507                  0.481                  0.620                             0.884                               0.908                           0.938                             0.965                    0.666                        0.863                   0.680                       0.869                      0.874                 0.838                     0.973                    0.908                       0.718               0.717                     0.836                    0.808                         1.0               0.985                     0.695                      0.717                    0.626
+
+Friedman over held-out studies: chi2 = 14.45 (p = 0.153); held-out studies of one task share training data, so p-values are descriptive.
+
+EBRR minus each method over 24 held-out studies (hier: two-stage bootstrap over tasks and studies, the primary interval; Bayesian signed-rank with ROPE = +-0.01)
+                    diff  median   ci_lo   ci_hi  hier_lo  hier_hi   p_raw  p_holm  wins  losses  P_better  P_equiv  P_worse
+EBRR [kappa=30]  -0.0033  0.0000 -0.0118  0.0021  -0.0147   0.0025  0.6466  1.0000   7.0    10.0    0.0000   0.9996   0.0004
+IUT-Ridge         0.0026  0.0000 -0.0013  0.0068  -0.0026   0.0089  0.0484  0.4840  11.0     3.0    0.0004   0.9994   0.0001
+Tilted-Ridge      0.0000  0.0000 -0.0013  0.0010  -0.0026   0.0010  0.2481  1.0000   6.0     2.0    0.0000   1.0000   0.0000
+VREx-Ridge       -0.0012  0.0000 -0.0049  0.0017  -0.0061   0.0021  0.8525  1.0000   9.0    10.0    0.0000   0.9996   0.0004
+GroupDRO-Ridge   -0.0003  0.0000 -0.0016  0.0007  -0.0029   0.0007  0.7506  1.0000   7.0     5.0    0.0000   1.0000   0.0000
+Study-Ensemble   -0.0022  0.0000 -0.0115  0.0061  -0.0149   0.0078  0.9544  1.0000  11.0     9.0    0.0120   0.9546   0.0334
+MetaFilter-Ridge  0.0062  0.0165 -0.0211  0.0260  -0.0424   0.0335  0.0696  0.6266  14.0     8.0    0.9084   0.0638   0.0277
+Ridge-LR         -0.0052  0.0000 -0.0157  0.0031  -0.0255   0.0053  0.6270  1.0000   9.0    10.0    0.0014   0.9616   0.0371
+Lasso-LR          0.0052  0.0178 -0.0436  0.0464  -0.0976   0.0632  0.2139  1.0000  15.0     8.0    0.8891   0.0066   0.1044
+RF                0.0109  0.0006 -0.0383  0.0561  -0.0803   0.0724  0.5971  1.0000  12.0    11.0    0.6671   0.0518   0.2810
+
+Balanced accuracy, class-balanced Brier and log-loss (mean over held-out studies)
+method     EBRR  EBRR [kappa=30]  IUT-Ridge  Tilted-Ridge  VREx-Ridge  GroupDRO-Ridge  Study-Ensemble  MetaFilter-Ridge  Ridge-LR  Lasso-LR      RF
+bacc     0.6650           0.6685     0.6647        0.6644      0.6628          0.6639          0.6205            0.6601    0.6653    0.6767  0.5928
+brier    0.2176           0.2166     0.2174        0.2174      0.2072          0.2175          0.2775            0.2436    0.2234    0.2280  0.2367
+logloss  0.6458           0.6401     0.6432        0.6447      0.5999          0.6450          1.4499            1.0977    0.7536    0.8158  0.6663
+
+======================================================================================================================
+POOLED OVER BOTH PREPROCESSING MODES (48 held-out-study evaluations; tasks = dataset x mode)
+======================================================================================================================
+method      EBRR  EBRR [kappa=30]  IUT-Ridge  Tilted-Ridge  VREx-Ridge  GroupDRO-Ridge  Study-Ensemble  MetaFilter-Ridge  Ridge-LR  Lasso-LR      RF
+mean_auc  0.8076           0.8110     0.8055        0.8074      0.8086          0.8077           0.808            0.7973    0.8081    0.7985  0.8090
+avg_rank  5.4583           5.0104     6.3229        5.8646      5.4479          5.5000           6.000            7.8958    5.6458    7.3333  5.5208
+
+EBRR minus each method
+                    diff  median  hier_lo  hier_hi  wins  losses  p_holm  P_better  P_equiv  P_worse
+EBRR [kappa=30]  -0.0034  0.0000  -0.0098   0.0005  11.0    22.0  0.5925    0.0000   1.0000   0.0000
+IUT-Ridge         0.0021  0.0000  -0.0022   0.0079  22.0    11.0  0.5351    0.0000   1.0000   0.0000
+Tilted-Ridge      0.0002  0.0000  -0.0012   0.0013  13.0     6.0  1.0000    0.0000   1.0000   0.0000
+VREx-Ridge       -0.0010  0.0000  -0.0037   0.0014  18.0    20.0  1.0000    0.0000   1.0000   0.0000
+GroupDRO-Ridge   -0.0000  0.0000  -0.0015   0.0012  16.0    11.0  1.0000    0.0000   1.0000   0.0000
+Study-Ensemble   -0.0004  0.0002  -0.0077   0.0064  24.0    18.0  1.0000    0.0001   0.9998   0.0001
+MetaFilter-Ridge  0.0103  0.0180  -0.0199   0.0316  32.0    13.0  0.0195    0.9975   0.0014   0.0011
+Ridge-LR         -0.0004  0.0000  -0.0119   0.0055  22.0    19.0  1.0000    0.0000   1.0000   0.0000
+Lasso-LR          0.0092  0.0159  -0.0547   0.0488  30.0    15.0  0.2812    0.9818   0.0006   0.0176
+RF               -0.0014  0.0000  -0.0524   0.0329  22.0    23.0  1.0000    0.3959   0.0584   0.5458
+
+======================================================================================================================
+EBRR: what validation chose
+======================================================================================================================
+share of fits per chosen kappa (0 = reversal information not used)
+kappa      0.0    10.0   100.0
+mode                          
+raw        0.722  0.056  0.222
+study-std  0.556  0.167  0.278
+
+share of fits per chosen tilt
+tilt        0.0    10.0
+mode                   
+raw        0.444  0.556
+study-std  0.472  0.528
+
+mean reversal probability pi over features, by task
+mode                  raw  study-std
+dataset                             
+autism-batch       0.0000     0.0000
+cirrhosis-sex-age  0.0067     0.0070
+glioma-AAvsGBM     0.1592     0.1587
+prostate-NvsP      0.1530     0.2854
+prostate-PvsM      0.2369     0.3436
+t2d-metagenome     0.0077     0.0077
+
+solver convergence of the final fits
+                converged  max_grad
+method                             
+EBRR                    1   1.1e-05
+EBRR [kappa=30]         1  1.71e-05
+GroupDRO-Ridge          1  1.34e-06
+IUT-Ridge               1  0.000198
+Tilted-Ridge            1  3.92e-06
+VREx-Ridge              1  6.41e-06
+
+mean fit time per outer split (s)
+method
+EBRR                3.02
+EBRR [kappa=30]     0.56
+IUT-Ridge           1.76
+Tilted-Ridge        0.27
+VREx-Ridge          0.20
+GroupDRO-Ridge      0.15
+Study-Ensemble      0.16
+MetaFilter-Ridge    0.16
+Ridge-LR            0.16
+Lasso-LR            0.26
+RF                  0.67
+
+======================================================================================================================
+NEGATIVE CONTROL: labels permuted within every study (expected AUC 0.5; an excess would indicate leakage)
+======================================================================================================================
+          mean_auc   ci_lo   ci_hi  p_vs_half
+EBRR        0.5022  0.4676  0.5344     0.6634
+Ridge-LR    0.4875  0.4608  0.5122     0.7683
+
+======================================================================================================================
+REAL-DATA REVERSAL ATLAS (study-standardised data; empirical Bayes, permutation null within class)
+======================================================================================================================
+                   prior_reversal  null_prior_mean  null_prior_q95  perm_p  calls_bFDR10  null_calls_mean  top_decile_mean_pi  spearman_pi_strength  iut_BH05  n_features  studies
+prostate-NvsP              0.3583           0.0210          0.0888  0.0196         292.0             0.68              0.0291               -0.6637       0.0      1358.0      4.0
+prostate-PvsM              0.4459           0.0211          0.0823  0.0196         533.0             0.32              0.0072               -0.8045      27.0      1358.0      4.0
+glioma-AAvsGBM             0.2172           0.0587          0.1268  0.0196          49.0             5.50              0.0007               -0.8167       0.0       249.0      6.0
+autism-batch               0.0000           0.0105          0.0433  0.8431           0.0             1.10              0.0000                0.0082       0.0      1000.0      3.0
+t2d-metagenome             0.0059           0.0043          0.0166  0.2353           0.0             0.06              0.0003               -0.3719       0.0       270.0      3.0
+cirrhosis-sex-age          0.0147           0.0368          0.1048  0.7647           0.0             1.06              0.0000               -0.6415       0.0       288.0      4.0
+
+mean reversal probability per decile of pooled |t| (1 = weakest, 10 = strongest)
+                      1      2      3      4      5      6      7      8      9      10
+prostate-NvsP      0.569  0.589  0.553  0.507  0.471  0.374  0.238  0.161  0.090  0.029
+prostate-PvsM      0.876  0.828  0.781  0.671  0.511  0.353  0.254  0.139  0.036  0.007
+glioma-AAvsGBM     0.721  0.564  0.355  0.170  0.151  0.094  0.020  0.056  0.032  0.001
+autism-batch       0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+t2d-metagenome     0.001  0.010  0.002  0.026  0.001  0.013  0.002  0.001  0.002  0.000
+cirrhosis-sex-age  0.044  0.034  0.040  0.024  0.001  0.002  0.001  0.000  0.000  0.000
+(atlas: 148 s)
+
+======================================================================================================================
+EMPIRICAL-BAYES CALIBRATION AND POWER (6 datasets x 2000 features per scenario; calls at estimated Bayesian FDR <= 0.10)
+======================================================================================================================
+                               AUC_EB  AUC_IUT  est_FDR  false_calls_null  power_EB  power_IUT  true_FDR
+no reversals, n_e = 40            NaN      NaN   0.0100            0.0002       NaN        NaN    0.1667
+no reversals, n_e = 12            NaN      NaN   0.0000            0.0000       NaN        NaN    0.0000
+10% reversals of .6, n_e = 40  0.9662   0.9049   0.0992            0.0065    0.5492     0.2325    0.0935
+10% reversals of .6, n_e = 20  0.8867   0.8057   0.0977            0.0011    0.0842     0.0667    0.0953
+10% reversals of .4, n_e = 40  0.8579   0.7875   0.0955            0.0012    0.0517     0.0592    0.1885
+3% reversals of .6, n_e = 40   0.9610   0.9238   0.0974            0.0021    0.2667     0.2222    0.2037
+3% reversals of .6, n_e = 80   0.9963   0.9880   0.0956            0.0034    0.8333     0.6500    0.1111
+
+======================================================================================================================
+JSON SUMMARY
+======================================================================================================================
+{
+ "run_level": "full",
+ "reference": "EBRR",
+ "rope": 0.01,
+ "reversal_c": 0.2,
+ "checksums": {
+  "prostate.rda": "0c3107671207db3105ebf4eb39d0a48959d67d4019f68d4d8c1f2ba3ec1b5370",
+  "brain.rda": "486bd3dea95949d6766d025c405cbae62bf4d9cb88b511adb84b66791b95746c",
+  "autism.rda": "b212a4d985b22d9ff14cbacf7818c71d05abc8b4832c68157963398f6a36d0ce",
+  "abundance.txt.bz2": "64b505c930c8801debef1e95202699c13acf8a44f99ebb0700a4622f60ddcc16"
+ },
+ "unit_checks": {
+  "tilted t=0": {
+   "grad_rel_error": "1.3429891455992543e-10",
+   "max_abs_grad": "4.957818107737683e-07",
+   "converged": "True"
+  },
+  "tilted t=10": {
+   "grad_rel_error": "2.830836955213322e-10",
+   "max_abs_grad": "1.3732844818259426e-07",
+   "converged": "True"
+  },
+  "V-REx g=10": {
+   "grad_rel_error": "3.109148701260104e-10",
+   "max_abs_grad": "2.571805614998146e-07",
+   "converged": "True"
+  }
+ },
+ "theory_checks": {
+  "P1 max |mean_draws tau - lambda(1+kappa pi)| / lambda (MC, 400 draws)": 0.0764,
+  "EB EM log-likelihood monotone (max decrease)": 0.0,
+  "EB toy: prior reversal mass (truth 1/3)": 0.344,
+  "EB toy: mean pi on reversing / null rows": [
+   0.92,
+   0.056
+  ],
+  "P4 kappa=0, t=0 == sklearn class-balanced ridge (max |coef diff|)": 2.1184e-08,
+  "P5 |beta_j| <= sqrt(2 log 2 / mu_j)": true,
+  "P3 midpoint convexity violations / 500": 0
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "sklearn": "1.8.0"
+ },
+ "loso_study-std": {
+  "task_mean": {
+   "EBRR": {
+    "autism-batch": 0.39188,
+    "cirrhosis-sex-age": 0.93341,
+    "glioma-AAvsGBM": 0.83165,
+    "prostate-NvsP": 0.94511,
+    "prostate-PvsM": 0.93433,
+    "t2d-metagenome": 0.67134
+   },
+   "EBRR [kappa=30]": {
+    "autism-batch": 0.39188,
+    "cirrhosis-sex-age": 0.93321,
+    "glioma-AAvsGBM": 0.83331,
+    "prostate-NvsP": 0.94555,
+    "prostate-PvsM": 0.94932,
+    "t2d-metagenome": 0.67531
+   },
+   "IUT-Ridge": {
+    "autism-batch": 0.3802,
+    "cirrhosis-sex-age": 0.93233,
+    "glioma-AAvsGBM": 0.83131,
+    "prostate-NvsP": 0.94302,
+    "prostate-PvsM": 0.94199,
+    "t2d-metagenome": 0.66493
+   },
+   "Tilted-Ridge": {
+    "autism-batch": 0.39188,
+    "cirrhosis-sex-age": 0.9336,
+    "glioma-AAvsGBM": 0.83169,
+    "prostate-NvsP": 0.9448,
+    "prostate-PvsM": 0.93497,
+    "t2d-metagenome": 0.66726
+   },
+   "VREx-Ridge": {
+    "autism-batch": 0.39171,
+    "cirrhosis-sex-age": 0.93583,
+    "glioma-AAvsGBM": 0.83099,
+    "prostate-NvsP": 0.94687,
+    "prostate-PvsM": 0.9393,
+    "t2d-metagenome": 0.66682
+   },
+   "GroupDRO-Ridge": {
+    "autism-batch": 0.39188,
+    "cirrhosis-sex-age": 0.93379,
+    "glioma-AAvsGBM": 0.83236,
+    "prostate-NvsP": 0.9448,
+    "prostate-PvsM": 0.93497,
+    "t2d-metagenome": 0.66726
+   },
+   "Study-Ensemble": {
+    "autism-batch": 0.38149,
+    "cirrhosis-sex-age": 0.93621,
+    "glioma-AAvsGBM": 0.82673,
+    "prostate-NvsP": 0.95413,
+    "prostate-PvsM": 0.93626,
+    "t2d-metagenome": 0.66216
+   },
+   "MetaFilter-Ridge": {
+    "autism-batch": 0.43811,
+    "cirrhosis-sex-age": 0.91847,
+    "glioma-AAvsGBM": 0.82691,
+    "prostate-NvsP": 0.92712,
+    "prostate-PvsM": 0.87738,
+    "t2d-metagenome": 0.63858
+   },
+   "Ridge-LR": {
+    "autism-batch": 0.38559,
+    "cirrhosis-sex-age": 0.93037,
+    "glioma-AAvsGBM": 0.82747,
+    "prostate-NvsP": 0.94087,
+    "prostate-PvsM": 0.92681,
+    "t2d-metagenome": 0.67156
+   },
+   "Lasso-LR": {
+    "autism-batch": 0.54148,
+    "cirrhosis-sex-age": 0.91794,
+    "glioma-AAvsGBM": 0.82354,
+    "prostate-NvsP": 0.89828,
+    "prostate-PvsM": 0.83264,
+    "t2d-metagenome": 0.65186
+   },
+   "RF": {
+    "autism-batch": 0.50669,
+    "cirrhosis-sex-age": 0.91739,
+    "glioma-AAvsGBM": 0.85094,
+    "prostate-NvsP": 0.93464,
+    "prostate-PvsM": 0.93526,
+    "t2d-metagenome": 0.66095
+   }
+  },
+  "task_worst": {
+   "EBRR": {
+    "autism-batch": 0.24691,
+    "cirrhosis-sex-age": 0.89907,
+    "glioma-AAvsGBM": 0.71942,
+    "prostate-NvsP": 0.84074,
+    "prostate-PvsM": 0.82456,
+    "t2d-metagenome": 0.63784
+   },
+   "EBRR [kappa=30]": {
+    "autism-batch": 0.24691,
+    "cirrhosis-sex-age": 0.89722,
+    "glioma-AAvsGBM": 0.71942,
+    "prostate-NvsP": 0.83704,
+    "prostate-PvsM": 0.87368,
+    "t2d-metagenome": 0.63778
+   },
+   "IUT-Ridge": {
+    "autism-batch": 0.28704,
+    "cirrhosis-sex-age": 0.90093,
+    "glioma-AAvsGBM": 0.71268,
+    "prostate-NvsP": 0.83732,
+    "prostate-PvsM": 0.84035,
+    "t2d-metagenome": 0.62959
+   },
+   "Tilted-Ridge": {
+    "autism-batch": 0.24691,
+    "cirrhosis-sex-age": 0.90093,
+    "glioma-AAvsGBM": 0.71942,
+    "prostate-NvsP": 0.84444,
+    "prostate-PvsM": 0.82456,
+    "t2d-metagenome": 0.63702
+   },
+   "VREx-Ridge": {
+    "autism-batch": 0.24691,
+    "cirrhosis-sex-age": 0.90171,
+    "glioma-AAvsGBM": 0.72054,
+    "prostate-NvsP": 0.84872,
+    "prostate-PvsM": 0.84035,
+    "t2d-metagenome": 0.63698
+   },
+   "GroupDRO-Ridge": {
+    "autism-batch": 0.24691,
+    "cirrhosis-sex-age": 0.89444,
+    "glioma-AAvsGBM": 0.71942,
+    "prostate-NvsP": 0.84444,
+    "prostate-PvsM": 0.82456,
+    "t2d-metagenome": 0.63713
+   },
+   "Study-Ensemble": {
+    "autism-batch": 0.20988,
+    "cirrhosis-sex-age": 0.90064,
+    "glioma-AAvsGBM": 0.71044,
+    "prostate-NvsP": 0.85641,
+    "prostate-PvsM": 0.81579,
+    "t2d-metagenome": 0.63439
+   },
+   "MetaFilter-Ridge": {
+    "autism-batch": 0.40218,
+    "cirrhosis-sex-age": 0.84936,
+    "glioma-AAvsGBM": 0.73737,
+    "prostate-NvsP": 0.80199,
+    "prostate-PvsM": 0.64737,
+    "t2d-metagenome": 0.61363
+   },
+   "Ridge-LR": {
+    "autism-batch": 0.22222,
+    "cirrhosis-sex-age": 0.88333,
+    "glioma-AAvsGBM": 0.72054,
+    "prostate-NvsP": 0.84103,
+    "prostate-PvsM": 0.80526,
+    "t2d-metagenome": 0.62424
+   },
+   "Lasso-LR": {
+    "autism-batch": 0.5,
+    "cirrhosis-sex-age": 0.86204,
+    "glioma-AAvsGBM": 0.69697,
+    "prostate-NvsP": 0.78746,
+    "prostate-PvsM": 0.68713,
+    "t2d-metagenome": 0.58827
+   },
+   "RF": {
+    "autism-batch": 0.45833,
+    "cirrhosis-sex-age": 0.88194,
+    "glioma-AAvsGBM": 0.79237,
+    "prostate-NvsP": 0.79601,
+    "prostate-PvsM": 0.79971,
+    "t2d-metagenome": 0.57898
+   }
+  },
+  "per_study": {
+   "EBRR": {
+    "autism-batch / batch1": 0.48863,
+    "autism-batch / batch2": 0.44009,
+    "autism-batch / batch3": 0.24691,
+    "cirrhosis-sex-age / female-older": 0.90385,
+    "cirrhosis-sex-age / female-younger": 0.89907,
+    "cirrhosis-sex-age / male-older": 0.94872,
+    "cirrhosis-sex-age / male-younger": 0.98199,
+    "glioma-AAvsGBM / Freije": 0.85506,
+    "glioma-AAvsGBM / Gravendeel": 0.79389,
+    "glioma-AAvsGBM / Paugh": 0.71942,
+    "glioma-AAvsGBM / Petalidis": 0.92533,
+    "glioma-AAvsGBM / Phillips": 0.86148,
+    "glioma-AAvsGBM / Sun": 0.83474,
+    "prostate-NvsP / Lapointe": 0.96932,
+    "prostate-NvsP / Tomlins": 0.97037,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.84074,
+    "prostate-PvsM / Lapointe": 0.96834,
+    "prostate-PvsM / Tomlins": 0.82456,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94441,
+    "t2d-metagenome / China-I": 0.63784,
+    "t2d-metagenome / China-II": 0.72707,
+    "t2d-metagenome / Europe": 0.64912
+   },
+   "EBRR [kappa=30]": {
+    "autism-batch / batch1": 0.48863,
+    "autism-batch / batch2": 0.44009,
+    "autism-batch / batch3": 0.24691,
+    "cirrhosis-sex-age / female-older": 0.90491,
+    "cirrhosis-sex-age / female-younger": 0.89722,
+    "cirrhosis-sex-age / male-older": 0.94872,
+    "cirrhosis-sex-age / male-younger": 0.98199,
+    "glioma-AAvsGBM / Freije": 0.86071,
+    "glioma-AAvsGBM / Gravendeel": 0.78577,
+    "glioma-AAvsGBM / Paugh": 0.71942,
+    "glioma-AAvsGBM / Petalidis": 0.92668,
+    "glioma-AAvsGBM / Phillips": 0.86477,
+    "glioma-AAvsGBM / Sun": 0.84254,
+    "prostate-NvsP / Lapointe": 0.96945,
+    "prostate-NvsP / Tomlins": 0.97572,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.83704,
+    "prostate-PvsM / Lapointe": 0.97551,
+    "prostate-PvsM / Tomlins": 0.87368,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.9481,
+    "t2d-metagenome / China-I": 0.63778,
+    "t2d-metagenome / China-II": 0.73158,
+    "t2d-metagenome / Europe": 0.65657
+   },
+   "IUT-Ridge": {
+    "autism-batch / batch1": 0.45922,
+    "autism-batch / batch2": 0.39434,
+    "autism-batch / batch3": 0.28704,
+    "cirrhosis-sex-age / female-older": 0.90278,
+    "cirrhosis-sex-age / female-younger": 0.90093,
+    "cirrhosis-sex-age / male-older": 0.949,
+    "cirrhosis-sex-age / male-younger": 0.9766,
+    "glioma-AAvsGBM / Freije": 0.85376,
+    "glioma-AAvsGBM / Gravendeel": 0.79534,
+    "glioma-AAvsGBM / Paugh": 0.71268,
+    "glioma-AAvsGBM / Petalidis": 0.92533,
+    "glioma-AAvsGBM / Phillips": 0.86605,
+    "glioma-AAvsGBM / Sun": 0.83474,
+    "prostate-NvsP / Lapointe": 0.96932,
+    "prostate-NvsP / Tomlins": 0.96543,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.83732,
+    "prostate-PvsM / Lapointe": 0.97909,
+    "prostate-PvsM / Tomlins": 0.84035,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94851,
+    "t2d-metagenome / China-I": 0.62959,
+    "t2d-metagenome / China-II": 0.7193,
+    "t2d-metagenome / Europe": 0.6459
+   },
+   "Tilted-Ridge": {
+    "autism-batch / batch1": 0.48863,
+    "autism-batch / batch2": 0.44009,
+    "autism-batch / batch3": 0.24691,
+    "cirrhosis-sex-age / female-older": 0.90278,
+    "cirrhosis-sex-age / female-younger": 0.90093,
+    "cirrhosis-sex-age / male-older": 0.94872,
+    "cirrhosis-sex-age / male-younger": 0.98199,
+    "glioma-AAvsGBM / Freije": 0.85202,
+    "glioma-AAvsGBM / Gravendeel": 0.79389,
+    "glioma-AAvsGBM / Paugh": 0.71942,
+    "glioma-AAvsGBM / Petalidis": 0.92533,
+    "glioma-AAvsGBM / Phillips": 0.86477,
+    "glioma-AAvsGBM / Sun": 0.83474,
+    "prostate-NvsP / Lapointe": 0.96932,
+    "prostate-NvsP / Tomlins": 0.96543,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.84444,
+    "prostate-PvsM / Lapointe": 0.97192,
+    "prostate-PvsM / Tomlins": 0.82456,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94338,
+    "t2d-metagenome / China-I": 0.63702,
+    "t2d-metagenome / China-II": 0.72281,
+    "t2d-metagenome / Europe": 0.64195
+   },
+   "VREx-Ridge": {
+    "autism-batch / batch1": 0.48784,
+    "autism-batch / batch2": 0.44038,
+    "autism-batch / batch3": 0.24691,
+    "cirrhosis-sex-age / female-older": 0.90171,
+    "cirrhosis-sex-age / female-younger": 0.90463,
+    "cirrhosis-sex-age / male-older": 0.95499,
+    "cirrhosis-sex-age / male-younger": 0.98199,
+    "glioma-AAvsGBM / Freije": 0.85267,
+    "glioma-AAvsGBM / Gravendeel": 0.79193,
+    "glioma-AAvsGBM / Paugh": 0.72054,
+    "glioma-AAvsGBM / Petalidis": 0.92533,
+    "glioma-AAvsGBM / Phillips": 0.8655,
+    "glioma-AAvsGBM / Sun": 0.82998,
+    "prostate-NvsP / Lapointe": 0.97128,
+    "prostate-NvsP / Tomlins": 0.96749,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.84872,
+    "prostate-PvsM / Lapointe": 0.97491,
+    "prostate-PvsM / Tomlins": 0.84035,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94195,
+    "t2d-metagenome / China-I": 0.64118,
+    "t2d-metagenome / China-II": 0.72231,
+    "t2d-metagenome / Europe": 0.63698
+   },
+   "GroupDRO-Ridge": {
+    "autism-batch / batch1": 0.48863,
+    "autism-batch / batch2": 0.44009,
+    "autism-batch / batch3": 0.24691,
+    "cirrhosis-sex-age / female-older": 0.90385,
+    "cirrhosis-sex-age / female-younger": 0.89444,
+    "cirrhosis-sex-age / male-older": 0.95385,
+    "cirrhosis-sex-age / male-younger": 0.98302,
+    "glioma-AAvsGBM / Freije": 0.85246,
+    "glioma-AAvsGBM / Gravendeel": 0.79206,
+    "glioma-AAvsGBM / Paugh": 0.71942,
+    "glioma-AAvsGBM / Petalidis": 0.92713,
+    "glioma-AAvsGBM / Phillips": 0.86879,
+    "glioma-AAvsGBM / Sun": 0.83431,
+    "prostate-NvsP / Lapointe": 0.96932,
+    "prostate-NvsP / Tomlins": 0.96543,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.84444,
+    "prostate-PvsM / Lapointe": 0.97192,
+    "prostate-PvsM / Tomlins": 0.82456,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94338,
+    "t2d-metagenome / China-I": 0.63713,
+    "t2d-metagenome / China-II": 0.72256,
+    "t2d-metagenome / Europe": 0.64209
+   },
+   "Study-Ensemble": {
+    "autism-batch / batch1": 0.48275,
+    "autism-batch / batch2": 0.45185,
+    "autism-batch / batch3": 0.20988,
+    "cirrhosis-sex-age / female-older": 0.90064,
+    "cirrhosis-sex-age / female-younger": 0.91667,
+    "cirrhosis-sex-age / male-older": 0.94615,
+    "cirrhosis-sex-age / male-younger": 0.98137,
+    "glioma-AAvsGBM / Freije": 0.83703,
+    "glioma-AAvsGBM / Gravendeel": 0.78381,
+    "glioma-AAvsGBM / Paugh": 0.71044,
+    "glioma-AAvsGBM / Petalidis": 0.92848,
+    "glioma-AAvsGBM / Phillips": 0.86458,
+    "glioma-AAvsGBM / Sun": 0.83604,
+    "prostate-NvsP / Lapointe": 0.97246,
+    "prostate-NvsP / Tomlins": 0.98765,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.85641,
+    "prostate-PvsM / Lapointe": 0.98566,
+    "prostate-PvsM / Tomlins": 0.81579,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94359,
+    "t2d-metagenome / China-I": 0.63439,
+    "t2d-metagenome / China-II": 0.71278,
+    "t2d-metagenome / Europe": 0.63932
+   },
+   "MetaFilter-Ridge": {
+    "autism-batch / batch1": 0.44405,
+    "autism-batch / batch2": 0.40218,
+    "autism-batch / batch3": 0.46811,
+    "cirrhosis-sex-age / female-older": 0.84936,
+    "cirrhosis-sex-age / female-younger": 0.92315,
+    "cirrhosis-sex-age / male-older": 0.94444,
+    "cirrhosis-sex-age / male-younger": 0.95694,
+    "glioma-AAvsGBM / Freije": 0.82399,
+    "glioma-AAvsGBM / Gravendeel": 0.79887,
+    "glioma-AAvsGBM / Paugh": 0.73737,
+    "glioma-AAvsGBM / Petalidis": 0.90418,
+    "glioma-AAvsGBM / Phillips": 0.86531,
+    "glioma-AAvsGBM / Sun": 0.83171,
+    "prostate-NvsP / Lapointe": 0.96735,
+    "prostate-NvsP / Tomlins": 0.96296,
+    "prostate-NvsP / Varambally": 0.97619,
+    "prostate-NvsP / Yu": 0.80199,
+    "prostate-PvsM / Lapointe": 0.93907,
+    "prostate-PvsM / Tomlins": 0.64737,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.92308,
+    "t2d-metagenome / China-I": 0.61363,
+    "t2d-metagenome / China-II": 0.67669,
+    "t2d-metagenome / Europe": 0.62542
+   },
+   "Ridge-LR": {
+    "autism-batch / batch1": 0.4898,
+    "autism-batch / batch2": 0.44473,
+    "autism-batch / batch3": 0.22222,
+    "cirrhosis-sex-age / female-older": 0.90705,
+    "cirrhosis-sex-age / female-younger": 0.88333,
+    "cirrhosis-sex-age / male-older": 0.94786,
+    "cirrhosis-sex-age / male-younger": 0.98323,
+    "glioma-AAvsGBM / Freije": 0.83768,
+    "glioma-AAvsGBM / Gravendeel": 0.80267,
+    "glioma-AAvsGBM / Paugh": 0.72054,
+    "glioma-AAvsGBM / Petalidis": 0.90688,
+    "glioma-AAvsGBM / Phillips": 0.87336,
+    "glioma-AAvsGBM / Sun": 0.8237,
+    "prostate-NvsP / Lapointe": 0.96814,
+    "prostate-NvsP / Tomlins": 0.95432,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.84103,
+    "prostate-PvsM / Lapointe": 0.95878,
+    "prostate-PvsM / Tomlins": 0.80526,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94318,
+    "t2d-metagenome / China-I": 0.62424,
+    "t2d-metagenome / China-II": 0.74586,
+    "t2d-metagenome / Europe": 0.64458
+   },
+   "Lasso-LR": {
+    "autism-batch / batch1": 0.51333,
+    "autism-batch / batch2": 0.5,
+    "autism-batch / batch3": 0.61111,
+    "cirrhosis-sex-age / female-older": 0.88782,
+    "cirrhosis-sex-age / female-younger": 0.86204,
+    "cirrhosis-sex-age / male-older": 0.94986,
+    "cirrhosis-sex-age / male-younger": 0.97205,
+    "glioma-AAvsGBM / Freije": 0.83768,
+    "glioma-AAvsGBM / Gravendeel": 0.78263,
+    "glioma-AAvsGBM / Paugh": 0.69697,
+    "glioma-AAvsGBM / Petalidis": 0.90958,
+    "glioma-AAvsGBM / Phillips": 0.87555,
+    "glioma-AAvsGBM / Sun": 0.83886,
+    "prostate-NvsP / Lapointe": 0.91634,
+    "prostate-NvsP / Tomlins": 0.8893,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.78746,
+    "prostate-PvsM / Lapointe": 0.73059,
+    "prostate-PvsM / Tomlins": 0.68713,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.91282,
+    "t2d-metagenome / China-I": 0.58827,
+    "t2d-metagenome / China-II": 0.6812,
+    "t2d-metagenome / Europe": 0.68612
+   },
+   "RF": {
+    "autism-batch / batch1": 0.55993,
+    "autism-batch / batch2": 0.50182,
+    "autism-batch / batch3": 0.45833,
+    "cirrhosis-sex-age / female-older": 0.88194,
+    "cirrhosis-sex-age / female-younger": 0.88796,
+    "cirrhosis-sex-age / male-older": 0.93732,
+    "cirrhosis-sex-age / male-younger": 0.96232,
+    "glioma-AAvsGBM / Freije": 0.87342,
+    "glioma-AAvsGBM / Gravendeel": 0.82868,
+    "glioma-AAvsGBM / Paugh": 0.79237,
+    "glioma-AAvsGBM / Petalidis": 0.89541,
+    "glioma-AAvsGBM / Phillips": 0.87171,
+    "glioma-AAvsGBM / Sun": 0.84405,
+    "prostate-NvsP / Lapointe": 0.97384,
+    "prostate-NvsP / Tomlins": 0.96872,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.79601,
+    "prostate-PvsM / Lapointe": 0.99283,
+    "prostate-PvsM / Tomlins": 0.79971,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94851,
+    "t2d-metagenome / China-I": 0.67807,
+    "t2d-metagenome / China-II": 0.72581,
+    "t2d-metagenome / Europe": 0.57898
+   }
+  },
+  "avg_rank": {
+   "EBRR": 5.4375,
+   "EBRR [kappa=30]": 4.6667,
+   "IUT-Ridge": 5.8125,
+   "Tilted-Ridge": 6.0,
+   "VREx-Ridge": 5.3958,
+   "GroupDRO-Ridge": 5.5208,
+   "Study-Ensemble": 6.1458,
+   "MetaFilter-Ridge": 8.5417,
+   "Ridge-LR": 6.1875,
+   "Lasso-LR": 7.4167,
+   "RF": 4.875
+  },
+  "friedman": {
+   "chi2": 30.113,
+   "p": 0.00082099
+  },
+  "vs_ref": {
+   "EBRR [kappa=30]": {
+    "diff": -0.0034523,
+    "median": -6.5565e-05,
+    "ci_lo": -0.0081401,
+    "ci_hi": -0.0003668,
+    "hier_lo": -0.01016,
+    "hier_hi": 7.1509e-05,
+    "p_raw": 0.041618,
+    "p_holm": 0.37456,
+    "wins": 4.0,
+    "losses": 12.0,
+    "P_better": 0.0,
+    "P_equiv": 0.99955,
+    "P_worse": 0.00045
+   },
+   "IUT-Ridge": {
+    "diff": 0.0015969,
+    "median": 0.0,
+    "ci_lo": -0.0042079,
+    "ci_hi": 0.0076133,
+    "hier_lo": -0.005483,
+    "hier_hi": 0.012576,
+    "p_raw": 0.4485,
+    "p_holm": 1.0,
+    "wins": 11.0,
+    "losses": 8.0,
+    "P_better": 0.0019,
+    "P_equiv": 0.99765,
+    "P_worse": 0.00045
+   },
+   "Tilted-Ridge": {
+    "diff": 0.00041207,
+    "median": 0.0,
+    "ci_lo": -0.00053453,
+    "ci_hi": 0.0013897,
+    "hier_lo": -0.0006651,
+    "hier_hi": 0.0023352,
+    "p_raw": 0.42329,
+    "p_holm": 1.0,
+    "wins": 7.0,
+    "losses": 4.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "VREx-Ridge": {
+    "diff": -0.00077568,
+    "median": 0.0,
+    "ci_lo": -0.0028993,
+    "ci_hi": 0.0012465,
+    "hier_lo": -0.00372,
+    "hier_hi": 0.0025391,
+    "p_raw": 0.59673,
+    "p_holm": 1.0,
+    "wins": 9.0,
+    "losses": 10.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "GroupDRO-Ridge": {
+    "diff": 0.0002145,
+    "median": 0.0,
+    "ci_lo": -0.0010494,
+    "ci_hi": 0.0014525,
+    "hier_lo": -0.0010903,
+    "hier_hi": 0.0022993,
+    "p_raw": 0.57508,
+    "p_holm": 1.0,
+    "wins": 9.0,
+    "losses": 6.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "Study-Ensemble": {
+    "diff": 0.0013835,
+    "median": 0.00072082,
+    "ci_lo": -0.0033425,
+    "ci_hi": 0.0065354,
+    "hier_lo": -0.0051293,
+    "hier_hi": 0.0093091,
+    "p_raw": 0.55805,
+    "p_holm": 1.0,
+    "wins": 13.0,
+    "losses": 9.0,
+    "P_better": 0.00055,
+    "P_equiv": 0.9994,
+    "P_worse": 5e-05
+   },
+   "MetaFilter-Ridge": {
+    "diff": 0.014479,
+    "median": 0.022514,
+    "ci_lo": -0.012571,
+    "ci_hi": 0.037126,
+    "hier_lo": -0.029825,
+    "hier_hi": 0.04473,
+    "p_raw": 0.0069339,
+    "p_holm": 0.069339,
+    "wins": 18.0,
+    "losses": 5.0,
+    "P_better": 0.98965,
+    "P_equiv": 0.00605,
+    "P_worse": 0.0043
+   },
+   "Ridge-LR": {
+    "diff": 0.0042698,
+    "median": 0.0010174,
+    "ci_lo": 0.00010696,
+    "ci_hi": 0.0084462,
+    "hier_lo": -0.00074607,
+    "hier_hi": 0.009005,
+    "p_raw": 0.13359,
+    "p_holm": 0.93516,
+    "wins": 13.0,
+    "losses": 9.0,
+    "P_better": 0.00375,
+    "P_equiv": 0.99625,
+    "P_worse": 0.0
+   },
+   "Lasso-LR": {
+    "diff": 0.013092,
+    "median": 0.015885,
+    "ci_lo": -0.030778,
+    "ci_hi": 0.049199,
+    "hier_lo": -0.071495,
+    "hier_hi": 0.066571,
+    "p_raw": 0.065336,
+    "p_holm": 0.52269,
+    "wins": 15.0,
+    "losses": 7.0,
+    "P_better": 0.96465,
+    "P_equiv": 0.008,
+    "P_worse": 0.02735
+   },
+   "RF": {
+    "diff": -0.013619,
+    "median": -0.0020513,
+    "ci_lo": -0.037406,
+    "ci_hi": 0.0050583,
+    "hier_lo": -0.061919,
+    "hier_hi": 0.014533,
+    "p_raw": 0.44894,
+    "p_holm": 1.0,
+    "wins": 10.0,
+    "losses": 12.0,
+    "P_better": 0.13375,
+    "P_equiv": 0.19445,
+    "P_worse": 0.6718
+   }
+  },
+  "other_metrics": {
+   "bacc": {
+    "EBRR": 0.74982,
+    "EBRR [kappa=30]": 0.74887,
+    "IUT-Ridge": 0.74802,
+    "Tilted-Ridge": 0.74825,
+    "VREx-Ridge": 0.74996,
+    "GroupDRO-Ridge": 0.74983,
+    "Study-Ensemble": 0.69806,
+    "MetaFilter-Ridge": 0.73815,
+    "Ridge-LR": 0.7424,
+    "Lasso-LR": 0.73077,
+    "RF": 0.6738
+   },
+   "brier": {
+    "EBRR": 0.16585,
+    "EBRR [kappa=30]": 0.1645,
+    "IUT-Ridge": 0.16443,
+    "Tilted-Ridge": 0.168,
+    "VREx-Ridge": 0.16768,
+    "GroupDRO-Ridge": 0.16826,
+    "Study-Ensemble": 0.18567,
+    "MetaFilter-Ridge": 0.17716,
+    "Ridge-LR": 0.16591,
+    "Lasso-LR": 0.17786,
+    "RF": 0.19938
+   },
+   "logloss": {
+    "EBRR": 0.51303,
+    "EBRR [kappa=30]": 0.50652,
+    "IUT-Ridge": 0.50863,
+    "Tilted-Ridge": 0.51855,
+    "VREx-Ridge": 0.50835,
+    "GroupDRO-Ridge": 0.51936,
+    "Study-Ensemble": 0.56658,
+    "MetaFilter-Ridge": 0.5638,
+    "Ridge-LR": 0.53389,
+    "Lasso-LR": 0.5807,
+    "RF": 0.58363
+   }
+  }
+ },
+ "loso_raw": {
+  "task_mean": {
+   "EBRR": {
+    "autism-batch": 0.3906,
+    "cirrhosis-sex-age": 0.9229,
+    "glioma-AAvsGBM": 0.82934,
+    "prostate-NvsP": 0.94588,
+    "prostate-PvsM": 0.92944,
+    "t2d-metagenome": 0.66505
+   },
+   "EBRR [kappa=30]": {
+    "autism-batch": 0.3906,
+    "cirrhosis-sex-age": 0.92397,
+    "glioma-AAvsGBM": 0.83027,
+    "prostate-NvsP": 0.94096,
+    "prostate-PvsM": 0.94907,
+    "t2d-metagenome": 0.6683
+   },
+   "IUT-Ridge": {
+    "autism-batch": 0.38428,
+    "cirrhosis-sex-age": 0.91715,
+    "glioma-AAvsGBM": 0.82643,
+    "prostate-NvsP": 0.94588,
+    "prostate-PvsM": 0.92944,
+    "t2d-metagenome": 0.664
+   },
+   "Tilted-Ridge": {
+    "autism-batch": 0.3906,
+    "cirrhosis-sex-age": 0.92213,
+    "glioma-AAvsGBM": 0.82787,
+    "prostate-NvsP": 0.94588,
+    "prostate-PvsM": 0.92944,
+    "t2d-metagenome": 0.66895
+   },
+   "VREx-Ridge": {
+    "autism-batch": 0.3907,
+    "cirrhosis-sex-age": 0.92168,
+    "glioma-AAvsGBM": 0.82957,
+    "prostate-NvsP": 0.9447,
+    "prostate-PvsM": 0.93811,
+    "t2d-metagenome": 0.66564
+   },
+   "GroupDRO-Ridge": {
+    "autism-batch": 0.39026,
+    "cirrhosis-sex-age": 0.92293,
+    "glioma-AAvsGBM": 0.82851,
+    "prostate-NvsP": 0.94588,
+    "prostate-PvsM": 0.9293,
+    "t2d-metagenome": 0.66955
+   },
+   "Study-Ensemble": {
+    "autism-batch": 0.39928,
+    "cirrhosis-sex-age": 0.92838,
+    "glioma-AAvsGBM": 0.82858,
+    "prostate-NvsP": 0.93754,
+    "prostate-PvsM": 0.94583,
+    "t2d-metagenome": 0.6574
+   },
+   "MetaFilter-Ridge": {
+    "autism-batch": 0.46352,
+    "cirrhosis-sex-age": 0.90743,
+    "glioma-AAvsGBM": 0.8329,
+    "prostate-NvsP": 0.93122,
+    "prostate-PvsM": 0.88184,
+    "t2d-metagenome": 0.63909
+   },
+   "Ridge-LR": {
+    "autism-batch": 0.43396,
+    "cirrhosis-sex-age": 0.91783,
+    "glioma-AAvsGBM": 0.83199,
+    "prostate-NvsP": 0.95374,
+    "prostate-PvsM": 0.92125,
+    "t2d-metagenome": 0.66494
+   },
+   "Lasso-LR": {
+    "autism-batch": 0.59411,
+    "cirrhosis-sex-age": 0.91656,
+    "glioma-AAvsGBM": 0.82454,
+    "prostate-NvsP": 0.88901,
+    "prostate-PvsM": 0.83755,
+    "t2d-metagenome": 0.63598
+   },
+   "RF": {
+    "autism-batch": 0.53585,
+    "cirrhosis-sex-age": 0.92391,
+    "glioma-AAvsGBM": 0.79822,
+    "prostate-NvsP": 0.82903,
+    "prostate-PvsM": 0.90716,
+    "t2d-metagenome": 0.67928
+   }
+  },
+  "task_worst": {
+   "EBRR": {
+    "autism-batch": 0.23251,
+    "cirrhosis-sex-age": 0.88796,
+    "glioma-AAvsGBM": 0.69697,
+    "prostate-NvsP": 0.82308,
+    "prostate-PvsM": 0.76784,
+    "t2d-metagenome": 0.63718
+   },
+   "EBRR [kappa=30]": {
+    "autism-batch": 0.23251,
+    "cirrhosis-sex-age": 0.89167,
+    "glioma-AAvsGBM": 0.69136,
+    "prostate-NvsP": 0.81339,
+    "prostate-PvsM": 0.85789,
+    "t2d-metagenome": 0.63678
+   },
+   "IUT-Ridge": {
+    "autism-batch": 0.25926,
+    "cirrhosis-sex-age": 0.88248,
+    "glioma-AAvsGBM": 0.68462,
+    "prostate-NvsP": 0.82308,
+    "prostate-PvsM": 0.76784,
+    "t2d-metagenome": 0.63873
+   },
+   "Tilted-Ridge": {
+    "autism-batch": 0.23251,
+    "cirrhosis-sex-age": 0.88519,
+    "glioma-AAvsGBM": 0.69248,
+    "prostate-NvsP": 0.82308,
+    "prostate-PvsM": 0.76784,
+    "t2d-metagenome": 0.64707
+   },
+   "VREx-Ridge": {
+    "autism-batch": 0.23251,
+    "cirrhosis-sex-age": 0.88611,
+    "glioma-AAvsGBM": 0.69136,
+    "prostate-NvsP": 0.82906,
+    "prostate-PvsM": 0.80292,
+    "t2d-metagenome": 0.63946
+   },
+   "GroupDRO-Ridge": {
+    "autism-batch": 0.23148,
+    "cirrhosis-sex-age": 0.88519,
+    "glioma-AAvsGBM": 0.69697,
+    "prostate-NvsP": 0.82308,
+    "prostate-PvsM": 0.76667,
+    "t2d-metagenome": 0.64707
+   },
+   "Study-Ensemble": {
+    "autism-batch": 0.19753,
+    "cirrhosis-sex-age": 0.89423,
+    "glioma-AAvsGBM": 0.7037,
+    "prostate-NvsP": 0.78632,
+    "prostate-PvsM": 0.84386,
+    "t2d-metagenome": 0.63252
+   },
+   "MetaFilter-Ridge": {
+    "autism-batch": 0.43312,
+    "cirrhosis-sex-age": 0.86218,
+    "glioma-AAvsGBM": 0.72727,
+    "prostate-NvsP": 0.78091,
+    "prostate-PvsM": 0.67719,
+    "t2d-metagenome": 0.61211
+   },
+   "Ridge-LR": {
+    "autism-batch": 0.32716,
+    "cirrhosis-sex-age": 0.86667,
+    "glioma-AAvsGBM": 0.7138,
+    "prostate-NvsP": 0.84872,
+    "prostate-PvsM": 0.73509,
+    "t2d-metagenome": 0.62751
+   },
+   "Lasso-LR": {
+    "autism-batch": 0.48925,
+    "cirrhosis-sex-age": 0.87179,
+    "glioma-AAvsGBM": 0.67452,
+    "prostate-NvsP": 0.62336,
+    "prostate-PvsM": 0.6152,
+    "t2d-metagenome": 0.58709
+   },
+   "RF": {
+    "autism-batch": 0.48076,
+    "cirrhosis-sex-age": 0.88408,
+    "glioma-AAvsGBM": 0.66601,
+    "prostate-NvsP": 0.71652,
+    "prostate-PvsM": 0.80789,
+    "t2d-metagenome": 0.62579
+   }
+  },
+  "per_study": {
+   "EBRR": {
+    "autism-batch / batch1": 0.5149,
+    "autism-batch / batch2": 0.4244,
+    "autism-batch / batch3": 0.23251,
+    "cirrhosis-sex-age / female-older": 0.89423,
+    "cirrhosis-sex-age / female-younger": 0.88796,
+    "cirrhosis-sex-age / male-older": 0.93362,
+    "cirrhosis-sex-age / male-younger": 0.97578,
+    "glioma-AAvsGBM / Freije": 0.85615,
+    "glioma-AAvsGBM / Gravendeel": 0.8011,
+    "glioma-AAvsGBM / Paugh": 0.69697,
+    "glioma-AAvsGBM / Petalidis": 0.91903,
+    "glioma-AAvsGBM / Phillips": 0.87043,
+    "glioma-AAvsGBM / Sun": 0.83236,
+    "prostate-NvsP / Lapointe": 0.97404,
+    "prostate-NvsP / Tomlins": 0.98642,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.82308,
+    "prostate-PvsM / Lapointe": 0.98746,
+    "prostate-PvsM / Tomlins": 0.76784,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.96246,
+    "t2d-metagenome / China-I": 0.63718,
+    "t2d-metagenome / China-II": 0.70827,
+    "t2d-metagenome / Europe": 0.6497
+   },
+   "EBRR [kappa=30]": {
+    "autism-batch / batch1": 0.5149,
+    "autism-batch / batch2": 0.4244,
+    "autism-batch / batch3": 0.23251,
+    "cirrhosis-sex-age / female-older": 0.89423,
+    "cirrhosis-sex-age / female-younger": 0.89167,
+    "cirrhosis-sex-age / male-older": 0.93419,
+    "cirrhosis-sex-age / male-younger": 0.97578,
+    "glioma-AAvsGBM / Freije": 0.85984,
+    "glioma-AAvsGBM / Gravendeel": 0.7935,
+    "glioma-AAvsGBM / Paugh": 0.69136,
+    "glioma-AAvsGBM / Petalidis": 0.92263,
+    "glioma-AAvsGBM / Phillips": 0.87135,
+    "glioma-AAvsGBM / Sun": 0.84297,
+    "prostate-NvsP / Lapointe": 0.97102,
+    "prostate-NvsP / Tomlins": 0.97942,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.81339,
+    "prostate-PvsM / Lapointe": 0.98865,
+    "prostate-PvsM / Tomlins": 0.85789,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.94974,
+    "t2d-metagenome / China-I": 0.63678,
+    "t2d-metagenome / China-II": 0.71404,
+    "t2d-metagenome / Europe": 0.65409
+   },
+   "IUT-Ridge": {
+    "autism-batch / batch1": 0.50275,
+    "autism-batch / batch2": 0.39085,
+    "autism-batch / batch3": 0.25926,
+    "cirrhosis-sex-age / female-older": 0.88248,
+    "cirrhosis-sex-age / female-younger": 0.88519,
+    "cirrhosis-sex-age / male-older": 0.93219,
+    "cirrhosis-sex-age / male-younger": 0.96874,
+    "glioma-AAvsGBM / Freije": 0.85593,
+    "glioma-AAvsGBM / Gravendeel": 0.8011,
+    "glioma-AAvsGBM / Paugh": 0.68462,
+    "glioma-AAvsGBM / Petalidis": 0.91543,
+    "glioma-AAvsGBM / Phillips": 0.86915,
+    "glioma-AAvsGBM / Sun": 0.83236,
+    "prostate-NvsP / Lapointe": 0.97404,
+    "prostate-NvsP / Tomlins": 0.98642,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.82308,
+    "prostate-PvsM / Lapointe": 0.98746,
+    "prostate-PvsM / Tomlins": 0.76784,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.96246,
+    "t2d-metagenome / China-I": 0.64325,
+    "t2d-metagenome / China-II": 0.71003,
+    "t2d-metagenome / Europe": 0.63873
+   },
+   "Tilted-Ridge": {
+    "autism-batch / batch1": 0.5149,
+    "autism-batch / batch2": 0.4244,
+    "autism-batch / batch3": 0.23251,
+    "cirrhosis-sex-age / female-older": 0.89423,
+    "cirrhosis-sex-age / female-younger": 0.88519,
+    "cirrhosis-sex-age / male-older": 0.93333,
+    "cirrhosis-sex-age / male-younger": 0.97578,
+    "glioma-AAvsGBM / Freije": 0.85615,
+    "glioma-AAvsGBM / Gravendeel": 0.8011,
+    "glioma-AAvsGBM / Paugh": 0.69248,
+    "glioma-AAvsGBM / Petalidis": 0.91543,
+    "glioma-AAvsGBM / Phillips": 0.8697,
+    "glioma-AAvsGBM / Sun": 0.83236,
+    "prostate-NvsP / Lapointe": 0.97404,
+    "prostate-NvsP / Tomlins": 0.98642,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.82308,
+    "prostate-PvsM / Lapointe": 0.98746,
+    "prostate-PvsM / Tomlins": 0.76784,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.96246,
+    "t2d-metagenome / China-I": 0.64976,
+    "t2d-metagenome / China-II": 0.71003,
+    "t2d-metagenome / Europe": 0.64707
+   },
+   "VREx-Ridge": {
+    "autism-batch / batch1": 0.5149,
+    "autism-batch / batch2": 0.42469,
+    "autism-batch / batch3": 0.23251,
+    "cirrhosis-sex-age / female-older": 0.89103,
+    "cirrhosis-sex-age / female-younger": 0.88611,
+    "cirrhosis-sex-age / male-older": 0.93504,
+    "cirrhosis-sex-age / male-younger": 0.97453,
+    "glioma-AAvsGBM / Freije": 0.85702,
+    "glioma-AAvsGBM / Gravendeel": 0.80202,
+    "glioma-AAvsGBM / Paugh": 0.69136,
+    "glioma-AAvsGBM / Petalidis": 0.92398,
+    "glioma-AAvsGBM / Phillips": 0.86678,
+    "glioma-AAvsGBM / Sun": 0.83626,
+    "prostate-NvsP / Lapointe": 0.97443,
+    "prostate-NvsP / Tomlins": 0.97531,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.82906,
+    "prostate-PvsM / Lapointe": 0.98746,
+    "prostate-PvsM / Tomlins": 0.80292,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.96205,
+    "t2d-metagenome / China-I": 0.64993,
+    "t2d-metagenome / China-II": 0.70752,
+    "t2d-metagenome / Europe": 0.63946
+   },
+   "GroupDRO-Ridge": {
+    "autism-batch / batch1": 0.5149,
+    "autism-batch / batch2": 0.4244,
+    "autism-batch / batch3": 0.23148,
+    "cirrhosis-sex-age / female-older": 0.89423,
+    "cirrhosis-sex-age / female-younger": 0.88519,
+    "cirrhosis-sex-age / male-older": 0.9359,
+    "cirrhosis-sex-age / male-younger": 0.9764,
+    "glioma-AAvsGBM / Freije": 0.85615,
+    "glioma-AAvsGBM / Gravendeel": 0.79927,
+    "glioma-AAvsGBM / Paugh": 0.69697,
+    "glioma-AAvsGBM / Petalidis": 0.91678,
+    "glioma-AAvsGBM / Phillips": 0.86952,
+    "glioma-AAvsGBM / Sun": 0.83236,
+    "prostate-NvsP / Lapointe": 0.97404,
+    "prostate-NvsP / Tomlins": 0.98642,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.82308,
+    "prostate-PvsM / Lapointe": 0.98746,
+    "prostate-PvsM / Tomlins": 0.76667,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.96308,
+    "t2d-metagenome / China-I": 0.64956,
+    "t2d-metagenome / China-II": 0.71203,
+    "t2d-metagenome / Europe": 0.64707
+   },
+   "Study-Ensemble": {
+    "autism-batch / batch1": 0.54745,
+    "autism-batch / batch2": 0.45287,
+    "autism-batch / batch3": 0.19753,
+    "cirrhosis-sex-age / female-older": 0.89423,
+    "cirrhosis-sex-age / female-younger": 0.90833,
+    "cirrhosis-sex-age / male-older": 0.93248,
+    "cirrhosis-sex-age / male-younger": 0.97847,
+    "glioma-AAvsGBM / Freije": 0.83442,
+    "glioma-AAvsGBM / Gravendeel": 0.79167,
+    "glioma-AAvsGBM / Paugh": 0.7037,
+    "glioma-AAvsGBM / Petalidis": 0.92982,
+    "glioma-AAvsGBM / Phillips": 0.87993,
+    "glioma-AAvsGBM / Sun": 0.83193,
+    "prostate-NvsP / Lapointe": 0.97246,
+    "prostate-NvsP / Tomlins": 0.99136,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.78632,
+    "prostate-PvsM / Lapointe": 0.98746,
+    "prostate-PvsM / Tomlins": 0.84386,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.952,
+    "t2d-metagenome / China-I": 0.63252,
+    "t2d-metagenome / China-II": 0.70301,
+    "t2d-metagenome / Europe": 0.63668
+   },
+   "MetaFilter-Ridge": {
+    "autism-batch / batch1": 0.48523,
+    "autism-batch / batch2": 0.43312,
+    "autism-batch / batch3": 0.47222,
+    "cirrhosis-sex-age / female-older": 0.86218,
+    "cirrhosis-sex-age / female-younger": 0.91852,
+    "cirrhosis-sex-age / male-older": 0.91795,
+    "cirrhosis-sex-age / male-younger": 0.93106,
+    "glioma-AAvsGBM / Freije": 0.83855,
+    "glioma-AAvsGBM / Gravendeel": 0.83268,
+    "glioma-AAvsGBM / Paugh": 0.72727,
+    "glioma-AAvsGBM / Petalidis": 0.90058,
+    "glioma-AAvsGBM / Phillips": 0.86184,
+    "glioma-AAvsGBM / Sun": 0.83647,
+    "prostate-NvsP / Lapointe": 0.97482,
+    "prostate-NvsP / Tomlins": 0.96914,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.78091,
+    "prostate-PvsM / Lapointe": 0.9552,
+    "prostate-PvsM / Tomlins": 0.67719,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.89497,
+    "t2d-metagenome / China-I": 0.64575,
+    "t2d-metagenome / China-II": 0.6594,
+    "t2d-metagenome / Europe": 0.61211
+   },
+   "Ridge-LR": {
+    "autism-batch / batch1": 0.51647,
+    "autism-batch / batch2": 0.45824,
+    "autism-batch / batch3": 0.32716,
+    "cirrhosis-sex-age / female-older": 0.89423,
+    "cirrhosis-sex-age / female-younger": 0.86667,
+    "cirrhosis-sex-age / male-older": 0.94274,
+    "cirrhosis-sex-age / male-younger": 0.9677,
+    "glioma-AAvsGBM / Freije": 0.84681,
+    "glioma-AAvsGBM / Gravendeel": 0.82206,
+    "glioma-AAvsGBM / Paugh": 0.7138,
+    "glioma-AAvsGBM / Petalidis": 0.90958,
+    "glioma-AAvsGBM / Phillips": 0.87555,
+    "glioma-AAvsGBM / Sun": 0.82413,
+    "prostate-NvsP / Lapointe": 0.97364,
+    "prostate-NvsP / Tomlins": 0.99259,
+    "prostate-NvsP / Varambally": 1.0,
+    "prostate-NvsP / Yu": 0.84872,
+    "prostate-PvsM / Lapointe": 0.98746,
+    "prostate-PvsM / Tomlins": 0.73509,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.96246,
+    "t2d-metagenome / China-I": 0.62751,
+    "t2d-metagenome / China-II": 0.7188,
+    "t2d-metagenome / Europe": 0.64853
+   },
+   "Lasso-LR": {
+    "autism-batch / batch1": 0.65111,
+    "autism-batch / batch2": 0.48925,
+    "autism-batch / batch3": 0.64198,
+    "cirrhosis-sex-age / female-older": 0.87179,
+    "cirrhosis-sex-age / female-younger": 0.89907,
+    "cirrhosis-sex-age / male-older": 0.93989,
+    "cirrhosis-sex-age / male-younger": 0.95549,
+    "glioma-AAvsGBM / Freije": 0.83551,
+    "glioma-AAvsGBM / Gravendeel": 0.83988,
+    "glioma-AAvsGBM / Paugh": 0.67452,
+    "glioma-AAvsGBM / Petalidis": 0.93387,
+    "glioma-AAvsGBM / Phillips": 0.84649,
+    "glioma-AAvsGBM / Sun": 0.81698,
+    "prostate-NvsP / Lapointe": 0.9705,
+    "prostate-NvsP / Tomlins": 0.98601,
+    "prostate-NvsP / Varambally": 0.97619,
+    "prostate-NvsP / Yu": 0.62336,
+    "prostate-PvsM / Lapointe": 0.93787,
+    "prostate-PvsM / Tomlins": 0.6152,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.79713,
+    "t2d-metagenome / China-I": 0.58709,
+    "t2d-metagenome / China-II": 0.64336,
+    "t2d-metagenome / Europe": 0.67749
+   },
+   "RF": {
+    "autism-batch / batch1": 0.50693,
+    "autism-batch / batch2": 0.48076,
+    "autism-batch / batch3": 0.61986,
+    "cirrhosis-sex-age / female-older": 0.88408,
+    "cirrhosis-sex-age / female-younger": 0.90833,
+    "cirrhosis-sex-age / male-older": 0.93789,
+    "cirrhosis-sex-age / male-younger": 0.96532,
+    "glioma-AAvsGBM / Freije": 0.66601,
+    "glioma-AAvsGBM / Gravendeel": 0.86314,
+    "glioma-AAvsGBM / Paugh": 0.68013,
+    "glioma-AAvsGBM / Petalidis": 0.86865,
+    "glioma-AAvsGBM / Phillips": 0.87372,
+    "glioma-AAvsGBM / Sun": 0.83767,
+    "prostate-NvsP / Lapointe": 0.97292,
+    "prostate-NvsP / Tomlins": 0.90844,
+    "prostate-NvsP / Varambally": 0.71825,
+    "prostate-NvsP / Yu": 0.71652,
+    "prostate-PvsM / Lapointe": 0.83602,
+    "prostate-PvsM / Tomlins": 0.80789,
+    "prostate-PvsM / Varambally": 1.0,
+    "prostate-PvsM / Yu": 0.98472,
+    "t2d-metagenome / China-I": 0.69501,
+    "t2d-metagenome / China-II": 0.71704,
+    "t2d-metagenome / Europe": 0.62579
+   }
+  },
+  "avg_rank": {
+   "EBRR": 5.4792,
+   "EBRR [kappa=30]": 5.3542,
+   "IUT-Ridge": 6.8333,
+   "Tilted-Ridge": 5.7292,
+   "VREx-Ridge": 5.5,
+   "GroupDRO-Ridge": 5.4792,
+   "Study-Ensemble": 5.8542,
+   "MetaFilter-Ridge": 7.25,
+   "Ridge-LR": 5.1042,
+   "Lasso-LR": 7.25,
+   "RF": 6.1667
+  },
+  "friedman": {
+   "chi2": 14.452,
+   "p": 0.15335
+  },
+  "vs_ref": {
+   "EBRR [kappa=30]": {
+    "diff": -0.0032696,
+    "median": 0.0,
+    "ci_lo": -0.011814,
+    "ci_hi": 0.0021408,
+    "hier_lo": -0.01467,
+    "hier_hi": 0.0024887,
+    "p_raw": 0.64663,
+    "p_holm": 1.0,
+    "wins": 7.0,
+    "losses": 10.0,
+    "P_better": 0.0,
+    "P_equiv": 0.99955,
+    "P_worse": 0.00045
+   },
+   "IUT-Ridge": {
+    "diff": 0.0026061,
+    "median": 0.0,
+    "ci_lo": -0.0013007,
+    "ci_hi": 0.0067693,
+    "hier_lo": -0.0025619,
+    "hier_hi": 0.0088594,
+    "p_raw": 0.048401,
+    "p_holm": 0.48401,
+    "wins": 11.0,
+    "losses": 3.0,
+    "P_better": 0.00045,
+    "P_equiv": 0.99945,
+    "P_worse": 0.0001
+   },
+   "Tilted-Ridge": {
+    "diff": 7.4333e-06,
+    "median": 0.0,
+    "ci_lo": -0.0013412,
+    "ci_hi": 0.0010018,
+    "hier_lo": -0.0025521,
+    "hier_hi": 0.0010348,
+    "p_raw": 0.24806,
+    "p_holm": 1.0,
+    "wins": 6.0,
+    "losses": 2.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "VREx-Ridge": {
+    "diff": -0.0011867,
+    "median": 0.0,
+    "ci_lo": -0.0049115,
+    "ci_hi": 0.0016763,
+    "hier_lo": -0.0060943,
+    "hier_hi": 0.0021316,
+    "p_raw": 0.85252,
+    "p_holm": 1.0,
+    "wins": 9.0,
+    "losses": 10.0,
+    "P_better": 0.0,
+    "P_equiv": 0.99955,
+    "P_worse": 0.00045
+   },
+   "GroupDRO-Ridge": {
+    "diff": -0.00029379,
+    "median": 0.0,
+    "ci_lo": -0.0015781,
+    "ci_hi": 0.00065022,
+    "hier_lo": -0.0028827,
+    "hier_hi": 0.0006546,
+    "p_raw": 0.75058,
+    "p_holm": 1.0,
+    "wins": 7.0,
+    "losses": 5.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "Study-Ensemble": {
+    "diff": -0.0021927,
+    "median": 0.0,
+    "ci_lo": -0.011504,
+    "ci_hi": 0.0061121,
+    "hier_lo": -0.014945,
+    "hier_hi": 0.0077965,
+    "p_raw": 0.95441,
+    "p_holm": 1.0,
+    "wins": 11.0,
+    "losses": 9.0,
+    "P_better": 0.01205,
+    "P_equiv": 0.9546,
+    "P_worse": 0.03335
+   },
+   "MetaFilter-Ridge": {
+    "diff": 0.0061964,
+    "median": 0.016477,
+    "ci_lo": -0.021124,
+    "ci_hi": 0.025955,
+    "hier_lo": -0.042425,
+    "hier_hi": 0.033499,
+    "p_raw": 0.06962,
+    "p_holm": 0.62658,
+    "wins": 14.0,
+    "losses": 8.0,
+    "P_better": 0.90845,
+    "P_equiv": 0.06385,
+    "P_worse": 0.0277
+   },
+   "Ridge-LR": {
+    "diff": -0.0051689,
+    "median": 0.0,
+    "ci_lo": -0.015732,
+    "ci_hi": 0.0030928,
+    "hier_lo": -0.025491,
+    "hier_hi": 0.0053048,
+    "p_raw": 0.62699,
+    "p_holm": 1.0,
+    "wins": 9.0,
+    "losses": 10.0,
+    "P_better": 0.00135,
+    "P_equiv": 0.96155,
+    "P_worse": 0.0371
+   },
+   "Lasso-LR": {
+    "diff": 0.0052432,
+    "median": 0.017834,
+    "ci_lo": -0.043647,
+    "ci_hi": 0.046352,
+    "hier_lo": -0.097608,
+    "hier_hi": 0.063197,
+    "p_raw": 0.21392,
+    "p_holm": 1.0,
+    "wins": 15.0,
+    "losses": 8.0,
+    "P_better": 0.8891,
+    "P_equiv": 0.00655,
+    "P_worse": 0.10435
+   },
+   "RF": {
+    "diff": 0.010866,
+    "median": 0.0005573,
+    "ci_lo": -0.038292,
+    "ci_hi": 0.056065,
+    "hier_lo": -0.08033,
+    "hier_hi": 0.072371,
+    "p_raw": 0.5971,
+    "p_holm": 1.0,
+    "wins": 12.0,
+    "losses": 11.0,
+    "P_better": 0.6671,
+    "P_equiv": 0.05185,
+    "P_worse": 0.28105
+   }
+  },
+  "other_metrics": {
+   "bacc": {
+    "EBRR": 0.66505,
+    "EBRR [kappa=30]": 0.66846,
+    "IUT-Ridge": 0.66469,
+    "Tilted-Ridge": 0.6644,
+    "VREx-Ridge": 0.66278,
+    "GroupDRO-Ridge": 0.66388,
+    "Study-Ensemble": 0.62045,
+    "MetaFilter-Ridge": 0.66011,
+    "Ridge-LR": 0.66533,
+    "Lasso-LR": 0.67671,
+    "RF": 0.59281
+   },
+   "brier": {
+    "EBRR": 0.21763,
+    "EBRR [kappa=30]": 0.21656,
+    "IUT-Ridge": 0.21738,
+    "Tilted-Ridge": 0.21741,
+    "VREx-Ridge": 0.20718,
+    "GroupDRO-Ridge": 0.21753,
+    "Study-Ensemble": 0.27746,
+    "MetaFilter-Ridge": 0.24364,
+    "Ridge-LR": 0.22337,
+    "Lasso-LR": 0.22797,
+    "RF": 0.2367
+   },
+   "logloss": {
+    "EBRR": 0.64582,
+    "EBRR [kappa=30]": 0.64012,
+    "IUT-Ridge": 0.64319,
+    "Tilted-Ridge": 0.64467,
+    "VREx-Ridge": 0.59991,
+    "GroupDRO-Ridge": 0.64496,
+    "Study-Ensemble": 1.4499,
+    "MetaFilter-Ridge": 1.0977,
+    "Ridge-LR": 0.75361,
+    "Lasso-LR": 0.81581,
+    "RF": 0.66631
+   }
+  }
+ },
+ "loso_pooled": {
+  "mean_auc": {
+   "EBRR": 0.80764,
+   "EBRR [kappa=30]": 0.811,
+   "IUT-Ridge": 0.80554,
+   "Tilted-Ridge": 0.80743,
+   "VREx-Ridge": 0.80862,
+   "GroupDRO-Ridge": 0.80768,
+   "Study-Ensemble": 0.80805,
+   "MetaFilter-Ridge": 0.7973,
+   "Ridge-LR": 0.80809,
+   "Lasso-LR": 0.79847,
+   "RF": 0.80902
+  },
+  "vs_ref": {
+   "EBRR [kappa=30]": {
+    "diff": -0.003361,
+    "median": 0.0,
+    "ci_lo": -0.0082485,
+    "ci_hi": 8.3119e-05,
+    "hier_lo": -0.0098083,
+    "hier_hi": 0.00046607,
+    "p_raw": 0.084646,
+    "p_holm": 0.59252,
+    "wins": 11.0,
+    "losses": 22.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "IUT-Ridge": {
+    "diff": 0.0021015,
+    "median": 0.0,
+    "ci_lo": -0.0014448,
+    "ci_hi": 0.0057146,
+    "hier_lo": -0.0022371,
+    "hier_hi": 0.0078589,
+    "p_raw": 0.066888,
+    "p_holm": 0.53511,
+    "wins": 22.0,
+    "losses": 11.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "Tilted-Ridge": {
+    "diff": 0.00020975,
+    "median": 0.0,
+    "ci_lo": -0.00059754,
+    "ci_hi": 0.00093445,
+    "hier_lo": -0.0011844,
+    "hier_hi": 0.0013055,
+    "p_raw": 0.17892,
+    "p_holm": 1.0,
+    "wins": 13.0,
+    "losses": 6.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "VREx-Ridge": {
+    "diff": -0.00098117,
+    "median": 0.0,
+    "ci_lo": -0.0031477,
+    "ci_hi": 0.00085243,
+    "hier_lo": -0.0037125,
+    "hier_hi": 0.001447,
+    "p_raw": 0.64037,
+    "p_holm": 1.0,
+    "wins": 18.0,
+    "losses": 20.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "GroupDRO-Ridge": {
+    "diff": -3.9643e-05,
+    "median": 0.0,
+    "ci_lo": -0.00091846,
+    "ci_hi": 0.00076863,
+    "hier_lo": -0.0014656,
+    "hier_hi": 0.0011887,
+    "p_raw": 0.5347,
+    "p_holm": 1.0,
+    "wins": 16.0,
+    "losses": 11.0,
+    "P_better": 0.0,
+    "P_equiv": 1.0,
+    "P_worse": 0.0
+   },
+   "Study-Ensemble": {
+    "diff": -0.00040459,
+    "median": 0.00021659,
+    "ci_lo": -0.0057696,
+    "ci_hi": 0.0045391,
+    "hier_lo": -0.0077444,
+    "hier_hi": 0.0064028,
+    "p_raw": 0.67779,
+    "p_holm": 1.0,
+    "wins": 24.0,
+    "losses": 18.0,
+    "P_better": 0.00015,
+    "P_equiv": 0.99975,
+    "P_worse": 0.0001
+   },
+   "MetaFilter-Ridge": {
+    "diff": 0.010338,
+    "median": 0.018022,
+    "ci_lo": -0.0084514,
+    "ci_hi": 0.026099,
+    "hier_lo": -0.019855,
+    "hier_hi": 0.031616,
+    "p_raw": 0.0019512,
+    "p_holm": 0.019512,
+    "wins": 32.0,
+    "losses": 13.0,
+    "P_better": 0.9975,
+    "P_equiv": 0.0014,
+    "P_worse": 0.0011
+   },
+   "Ridge-LR": {
+    "diff": -0.00044953,
+    "median": 0.0,
+    "ci_lo": -0.0061331,
+    "ci_hi": 0.0043361,
+    "hier_lo": -0.011893,
+    "hier_hi": 0.0054692,
+    "p_raw": 0.55527,
+    "p_holm": 1.0,
+    "wins": 22.0,
+    "losses": 19.0,
+    "P_better": 0.0,
+    "P_equiv": 0.99995,
+    "P_worse": 5e-05
+   },
+   "Lasso-LR": {
+    "diff": 0.0091678,
+    "median": 0.015885,
+    "ci_lo": -0.022457,
+    "ci_hi": 0.036587,
+    "hier_lo": -0.054688,
+    "hier_hi": 0.048791,
+    "p_raw": 0.031246,
+    "p_holm": 0.28121,
+    "wins": 30.0,
+    "losses": 15.0,
+    "P_better": 0.98185,
+    "P_equiv": 0.0006,
+    "P_worse": 0.01755
+   },
+   "RF": {
+    "diff": -0.0013764,
+    "median": 0.0,
+    "ci_lo": -0.027927,
+    "ci_hi": 0.023559,
+    "hier_lo": -0.052416,
+    "hier_hi": 0.032911,
+    "p_raw": 0.89393,
+    "p_holm": 1.0,
+    "wins": 22.0,
+    "losses": 23.0,
+    "P_better": 0.3959,
+    "P_equiv": 0.05835,
+    "P_worse": 0.54575
+   }
+  }
+ },
+ "ebrr_choices": {
+  "kappa": {
+   "raw": {
+    "0.0": 0.72222,
+    "10.0": 0.055556,
+    "100.0": 0.22222
+   },
+   "study-std": {
+    "0.0": 0.55556,
+    "10.0": 0.16667,
+    "100.0": 0.27778
+   }
+  },
+  "tilt": {
+   "raw": {
+    "0.0": 0.44444,
+    "10.0": 0.55556
+   },
+   "study-std": {
+    "0.0": 0.47222,
+    "10.0": 0.52778
+   }
+  }
+ },
+ "fit_time_s": {
+  "EBRR": 3.019,
+  "EBRR [kappa=30]": 0.56113,
+  "IUT-Ridge": 1.7645,
+  "Tilted-Ridge": 0.27309,
+  "VREx-Ridge": 0.19777,
+  "GroupDRO-Ridge": 0.15428,
+  "Study-Ensemble": 0.16091,
+  "MetaFilter-Ridge": 0.15795,
+  "Ridge-LR": 0.15988,
+  "Lasso-LR": 0.2571,
+  "RF": 0.66721
+ },
+ "permutation_control": {
+  "EBRR": {
+   "mean_auc": 0.50219,
+   "ci_lo": 0.46762,
+   "ci_hi": 0.53438,
+   "p_vs_half": 0.66344
+  },
+  "Ridge-LR": {
+   "mean_auc": 0.48747,
+   "ci_lo": 0.46076,
+   "ci_hi": 0.51224,
+   "p_vs_half": 0.7683
+  }
+ },
+ "reversal_atlas": {
+  "prostate-NvsP": {
+   "prior_reversal": 0.35826,
+   "null_prior_mean": 0.021029,
+   "null_prior_q95": 0.088812,
+   "perm_p": 0.019608,
+   "calls_bFDR10": 292,
+   "null_calls_mean": 0.68,
+   "top_decile_mean_pi": 0.029056,
+   "spearman_pi_strength": -0.66371,
+   "iut_BH05": 0,
+   "n_features": 1358,
+   "studies": 4,
+   "by_decile": [
+    0.56867,
+    0.58939,
+    0.55271,
+    0.50719,
+    0.47055,
+    0.37399,
+    0.23825,
+    0.16056,
+    0.090401,
+    0.029056
+   ]
+  },
+  "prostate-PvsM": {
+   "prior_reversal": 0.44589,
+   "null_prior_mean": 0.021069,
+   "null_prior_q95": 0.082281,
+   "perm_p": 0.019608,
+   "calls_bFDR10": 533,
+   "null_calls_mean": 0.32,
+   "top_decile_mean_pi": 0.0071524,
+   "spearman_pi_strength": -0.80453,
+   "iut_BH05": 27,
+   "n_features": 1358,
+   "studies": 4,
+   "by_decile": [
+    0.8755,
+    0.82842,
+    0.78106,
+    0.67062,
+    0.51107,
+    0.35316,
+    0.25445,
+    0.13878,
+    0.035976,
+    0.0071524
+   ]
+  },
+  "glioma-AAvsGBM": {
+   "prior_reversal": 0.21724,
+   "null_prior_mean": 0.058688,
+   "null_prior_q95": 0.12675,
+   "perm_p": 0.019608,
+   "calls_bFDR10": 49,
+   "null_calls_mean": 5.5,
+   "top_decile_mean_pi": 0.00074218,
+   "spearman_pi_strength": -0.81674,
+   "iut_BH05": 0,
+   "n_features": 249,
+   "studies": 6,
+   "by_decile": [
+    0.72138,
+    0.56392,
+    0.35542,
+    0.17007,
+    0.15113,
+    0.093532,
+    0.01985,
+    0.055694,
+    0.032022,
+    0.00074218
+   ]
+  },
+  "autism-batch": {
+   "prior_reversal": 5.2345e-14,
+   "null_prior_mean": 0.010541,
+   "null_prior_q95": 0.043327,
+   "perm_p": 0.84314,
+   "calls_bFDR10": 0,
+   "null_calls_mean": 1.1,
+   "top_decile_mean_pi": 5.0458e-14,
+   "spearman_pi_strength": 0.0081816,
+   "iut_BH05": 0,
+   "n_features": 1000,
+   "studies": 3,
+   "by_decile": [
+    5.6143e-14,
+    5.8224e-14,
+    4.5066e-14,
+    5.4144e-14,
+    3.789e-14,
+    4.7236e-14,
+    5.6504e-14,
+    3.8744e-14,
+    5.1573e-14,
+    5.0458e-14
+   ]
+  },
+  "t2d-metagenome": {
+   "prior_reversal": 0.0058964,
+   "null_prior_mean": 0.0042976,
+   "null_prior_q95": 0.016562,
+   "perm_p": 0.23529,
+   "calls_bFDR10": 0,
+   "null_calls_mean": 0.06,
+   "top_decile_mean_pi": 0.00026388,
+   "spearman_pi_strength": -0.37191,
+   "iut_BH05": 0,
+   "n_features": 270,
+   "studies": 3,
+   "by_decile": [
+    0.0014672,
+    0.010464,
+    0.0015377,
+    0.02623,
+    0.0010792,
+    0.012626,
+    0.0021777,
+    0.001239,
+    0.0018903,
+    0.00026388
+   ]
+  },
+  "cirrhosis-sex-age": {
+   "prior_reversal": 0.014736,
+   "null_prior_mean": 0.036787,
+   "null_prior_q95": 0.1048,
+   "perm_p": 0.76471,
+   "calls_bFDR10": 0,
+   "null_calls_mean": 1.06,
+   "top_decile_mean_pi": 4.9699e-07,
+   "spearman_pi_strength": -0.64145,
+   "iut_BH05": 0,
+   "n_features": 288,
+   "studies": 4,
+   "by_decile": [
+    0.044013,
+    0.033626,
+    0.040216,
+    0.024055,
+    0.00081996,
+    0.0024557,
+    0.00084487,
+    0.00014821,
+    0.00016076,
+    4.9699e-07
+   ]
+  }
+ },
+ "eb_calibration": {
+  "no reversals, n_e = 40": {
+   "AUC_EB": null,
+   "AUC_IUT": null,
+   "est_FDR": 0.010007,
+   "false_calls_null": 0.00016667,
+   "power_EB": null,
+   "power_IUT": null,
+   "true_FDR": 0.16667
+  },
+  "no reversals, n_e = 12": {
+   "AUC_EB": null,
+   "AUC_IUT": null,
+   "est_FDR": 0.0,
+   "false_calls_null": 0.0,
+   "power_EB": null,
+   "power_IUT": null,
+   "true_FDR": 0.0
+  },
+  "10% reversals of .6, n_e = 40": {
+   "AUC_EB": 0.96619,
+   "AUC_IUT": 0.90491,
+   "est_FDR": 0.099203,
+   "false_calls_null": 0.0064815,
+   "power_EB": 0.54917,
+   "power_IUT": 0.2325,
+   "true_FDR": 0.093486
+  },
+  "10% reversals of .6, n_e = 20": {
+   "AUC_EB": 0.88667,
+   "AUC_IUT": 0.80574,
+   "est_FDR": 0.097688,
+   "false_calls_null": 0.0011111,
+   "power_EB": 0.084167,
+   "power_IUT": 0.066667,
+   "true_FDR": 0.095273
+  },
+  "10% reversals of .4, n_e = 40": {
+   "AUC_EB": 0.85791,
+   "AUC_IUT": 0.78748,
+   "est_FDR": 0.095534,
+   "false_calls_null": 0.0012037,
+   "power_EB": 0.051667,
+   "power_IUT": 0.059167,
+   "true_FDR": 0.18845
+  },
+  "3% reversals of .6, n_e = 40": {
+   "AUC_EB": 0.96101,
+   "AUC_IUT": 0.92378,
+   "est_FDR": 0.097435,
+   "false_calls_null": 0.0020619,
+   "power_EB": 0.26667,
+   "power_IUT": 0.22222,
+   "true_FDR": 0.2037
+  },
+  "3% reversals of .6, n_e = 80": {
+   "AUC_EB": 0.99634,
+   "AUC_IUT": 0.98803,
+   "est_FDR": 0.095632,
+   "false_calls_null": 0.0034364,
+   "power_EB": 0.83333,
+   "power_IUT": 0.65,
+   "true_FDR": 0.11115
+  }
+ },
+ "total_runtime_min": 19.263
+}

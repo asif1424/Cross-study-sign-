@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Code for: Cross-Study Sign Reversals Are Common but Confined to Weak Features: An Empirical-Bayes Analysis"
+authors:
+  - family-names: Rahaman
+    given-names: Asifur
+    orcid: "https://orcid.org/0009-0005-0653-7970"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/asif1424/cross-study-sign-reversals"
+keywords:
+  - empirical Bayes
+  - nonparametric maximum likelihood
+  - cross-study prediction
+  - effect heterogeneity
+  - domain generalisation
+  - multi-study gene expression
+  - false discovery rate
+preferred-citation:
+  type: article
+  title: "Cross-Study Sign Reversals Are Common but Confined to Weak Features: An Empirical-Bayes Analysis"
+  authors:
+    - family-names: Rahaman
+      given-names: Asifur
+      orcid: "https://orcid.org/0009-0005-0653-7970"
+  year: 2026
