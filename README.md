@@ -41,6 +41,21 @@ Options (environment variables):
 In Google Colab, upload the script and run `!python cross_study_sign_reversals.py` in a cell.
 An internet connection is needed to download the data.
 
+## Figures
+
+Both figures below were produced by the verified full run (`FIG_DIR=figures`).
+
+**Figure 1.** Mean empirical-Bayes reversal probability by decile of pooled predictive strength |t|
+in each task (study-standardised data). The dashed line is the mean prior reversal mass under the
+within-class permutation null.
+
+![Figure 1: reversal probability by decile of predictive strength](figures/figure1_reversal_atlas.png)
+
+**Figure 2.** Leave-one-study-out AUC for every held-out study (top: transductive study-wise
+standardisation; bottom: inductive). The horizontal line marks chance level.
+
+![Figure 2: leave-one-study-out AUC per held-out study](figures/figure2_loso_auc.png)
+
 ## Data
 
 All data are public and are downloaded at run time from fixed commits:
